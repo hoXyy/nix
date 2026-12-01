@@ -126,5 +126,22 @@
           }
         ];
       };
+
+      # Used in CI
+      checks.${system} =
+        let
+          cfg = self.nixosConfigurations.hoxi-nixos;
+          lib = nixpkgs.lib;
+          hmPackages = cfg.config.home-manager.users.hoxi.home.packages;
+          fromHome =
+            name:
+            lib.findFirst (p: lib.getName p == name) (throw "checks: ${name} not in home.packages") hmPackages;
+        in
+        {
+          axolotl = fromHome "axolotl";
+          headset-battery-indicator = fromHome "headset-battery-indicator";
+          steamos-vapor-theme = fromHome "steamos-vapor-theme";
+          livesplit-one-gtk = livesplit-one-gtk.packages.${system}.default;
+        };
     };
 }
