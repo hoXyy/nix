@@ -17,8 +17,6 @@
       "rd.systemd.show_status=auto"
     ];
 
-    initrd.verbose = false;
-
     # Load NVIDIA early so Plymouth isn't interrupted when the GPU driver takes over.
     initrd.kernelModules = [
       "nvidia"
