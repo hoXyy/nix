@@ -1,0 +1,274 @@
+# Edit this configuration file to define what should be installed on
+# your system. Help is available in the configuration.nix(5) man page, on
+# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
+
+{
+  config,
+  pkgs,
+  unstable,
+  laminix,
+  ...
+}:
+
+{
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    ./system/graphics.nix
+    ./system/time-language.nix
+    ./system/network.nix
+    ./system/swap.nix
+    ./system/asus.nix
+    ./programs/games.nix
+    ./programs/msvc-wine.nix
+    ./programs/browser.nix
+    ./programs/1password.nix
+    ./programs/livesplit.nix
+    ./programs/ghidra.nix
+    ./system/btrfs-options.nix
+    ./system/data-drive-mount.nix
+    ./system/nix-ld.nix
+    ./system/nix-index.nix
+    ./system/kernel.nix
+    laminix.nixosModules.default
+  ];
+
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
+
+  # Enable NTFS and exFAT support.
+  boot.supportedFilesystems = [
+    "ntfs"
+    "exfat"
+  ];
+
+  # Disable the X11 windowing system. I* think XWayland still stays with this on so it's fine.
+  services.xserver.enable = false;
+
+  # Enable the KDE Plasma Desktop Environment.
+  services.displayManager.sddm = {
+    enable = true;
+    wayland = {
+      enable = true;
+      compositor = "kwin";
+    };
+  };
+
+  # Enable Plasma
+  services.desktopManager.plasma6 = {
+    enable = true;
+  };
+
+  # Remove some Plasma stuff I don't need
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    discover
+    khelpcenter
+    krdp
+    konsole
+  ];
+
+  # Optimize space by linking identical files in the store
+  nix.optimise.automatic = true;
+
+  # Configure keymap in X11
+  services.xserver.xkb = {
+    layout = "pl";
+    variant = "";
+  };
+
+  # Configure console keymap
+  console.keyMap = "pl2";
+
+  # Enable CUPS to print documents.
+  services.printing.enable = true;
+
+  # Enable sound with pipewire.
+  services.pulseaudio.enable = false;
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    jack.enable = true;
+  };
+
+  programs.zsh.enable = true;
+
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users."hoxi" = {
+    isNormalUser = true;
+    description = "hoxi";
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "input"
+    ];
+    packages = with pkgs; [
+      kdePackages.kate
+      kdePackages.kcalc
+      kdePackages.filelight
+    ];
+    shell = pkgs.zsh;
+  };
+
+  # Set Ghostty as default terminal
+  xdg.terminal-exec = {
+    enable = true;
+    settings = {
+      KDE = [
+        "com.mitchellh.ghostty.desktop"
+      ];
+
+      default = [
+        "com.mitchellh.ghostty.desktop"
+      ];
+    };
+  };
+
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+
+  nixpkgs.config.microsoftVisualStudioLicenseAccepted = true;
+  programs.msvc-wine.enable = true;
+
+  # Enable Breeze cursors as the fallback
+  xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
+
+  nix.settings = {
+    # Enable flakes and the new nix CLI.
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+
+    # Numtide binary cache for llm-agents.nix packages (flake nixConfig isn't applied system-wide).
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [
+      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+    ];
+  };
+
+  # Enable Laminix for better KDE performance
+  environment.laminix = {
+    enable = true;
+    plasma = "none";
+  };
+
+  # Point <nixpkgs> (legacy nix-shell etc.) at the flake's nixpkgs instead of channels.
+  nix.nixPath = [ "nixpkgs=${pkgs.path}" ];
+
+  # System packages to install
+  environment.systemPackages = with pkgs; [
+    micro-full
+    unstable.headsetcontrol
+    fastfetch
+    nvtopPackages.full
+    tree
+    btop
+    file
+    pciutils
+    usbutils
+    lsof
+    psmisc
+    jq
+    nvme-cli
+    compsize
+    dnsutils
+    unzip
+    zip
+    p7zip
+    unrar
+    wget
+    wl-clipboard
+    lm_sensors
+    smartmontools
+    gparted
+    fzf
+    bat
+
+    # Set up wallpaper in SDDM
+    (writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
+      [General]
+      background=${./home/wallpaper.jpg}
+    '')
+  ];
+
+  services.udev.packages = [
+    unstable.headsetcontrol # Needed for headsetcontrol to work
+  ];
+
+  # Enable Flatpak, needed for nix-flatpak to work
+  services.flatpak.enable = true;
+
+  # Enable fwupd
+  services.fwupd.enable = true;
+
+  # Fonts stuff
+  fonts = {
+    packages = with pkgs; [
+      nerd-fonts.jetbrains-mono
+    ];
+    fontDir.enable = true;
+    fontconfig.useEmbeddedBitmaps = true;
+  };
+
+  # Enable AppImages
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
+  # Enable Bluetooth
+  hardware.bluetooth.enable = true;
+
+  environment.sessionVariables = {
+    __GL_SHADER_DISK_CACHE_SIZE = "10000000000"; # GPU shader cache size
+  };
+
+  # Some programs need SUID wrappers, can be configured further or are
+  # started in user sessions.
+  programs.mtr.enable = true;
+  programs.gnupg.agent = {
+    enable = true;
+    enableSSHSupport = false;
+  };
+
+  # List services that you want to enable:
+
+  # Enable the OpenSSH daemon.
+  # services.openssh.enable = true;
+
+  # Open ports in the firewall.
+  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
+  # Or disable the firewall altogether.
+  # networking.firewall.enable = false;
+
+  # Copy the NixOS configuration file and link it from the resulting system
+  # (/run/current-system/configuration.nix). This is useful in case you
+  # accidentally delete configuration.nix.
+  # system.copySystemConfiguration = true;
+
+  # This option defines the first version of NixOS you have installed on this particular machine,
+  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
+  #
+  # Most users should NEVER change this value after the initial install, for any reason,
+  # even if you've upgraded your system to a new NixOS release.
+  #
+  # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
+  # so changing it will NOT upgrade your system - see https://nixos.org/manual/nixos/stable/#sec-upgrading for how
+  # to actually do that.
+  #
+  # This value being lower than the current NixOS release does NOT mean your system is
+  # out of date, out of support, or vulnerable.
+  #
+  # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
+  # and migrated your data accordingly.
+  #
+  # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
+  system.stateVersion = "26.05"; # Did you read the comment?
+
+}
