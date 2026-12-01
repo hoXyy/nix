@@ -141,7 +141,6 @@
           axolotl = fromHome "axolotl";
           headset-battery-indicator = fromHome "headset-battery-indicator";
           steamos-vapor-theme = fromHome "steamos-vapor-theme";
-          livesplit-one-gtk = livesplit-one-gtk.packages.${system}.default;
         };
     };
 }
