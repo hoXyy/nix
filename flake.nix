@@ -49,8 +49,6 @@
 
     livesplit-one-gtk = {
       url = "github:hoxyy/livesplit-one-gtk";
-      # upstream builds against unstable (its deps need a newer rustc than 26.05 ships)
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
 
