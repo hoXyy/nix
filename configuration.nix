@@ -47,14 +47,17 @@
   # Disable the X11 windowing system. I* think XWayland still stays with this on so it's fine.
   services.xserver.enable = false;
 
-  # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm = {
-    enable = true;
-    wayland = {
-      enable = true;
-      compositor = "kwin";
-    };
-  };
+  # Use Plasma Login Manager as the display manager.
+  services.displayManager.plasma-login-manager.enable = true;
+
+  # Login screen wallpaper.
+  environment.etc."plasmalogin.conf.d/50-wallpaper.conf".text = ''
+    [Greeter]
+    WallpaperPluginId=org.kde.image
+
+    [Greeter][Wallpaper][org.kde.image][General]
+    Image=file://${./home/wallpaper.jpg}
+  '';
 
   # Enable Plasma
   services.desktopManager.plasma6 = {
@@ -62,6 +65,8 @@
   };
 
   # Remove some Plasma stuff I don't need
+  programs.kde-pim.enable = false;
+
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     discover
     khelpcenter
@@ -188,12 +193,6 @@
     gparted
     fzf
     bat
-
-    # Set up wallpaper in SDDM
-    (writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
-      [General]
-      background=${./home/wallpaper.jpg}
-    '')
   ];
 
   services.udev.packages = [

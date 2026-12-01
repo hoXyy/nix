@@ -8,7 +8,7 @@
 
     workspace = {
       lookAndFeel = "com.valve.vapor.desktop";
-      wallpaper = ./wallpaper.jpg;
+      wallpaper = "${./wallpaper.jpg}";
     };
 
     panels = [
