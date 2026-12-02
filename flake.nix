@@ -97,10 +97,6 @@
           {
             nixpkgs.overlays = [
               nix-vscode-extensions.overlays.default
-              # TEMP (2026-11-28): 26.05's deno 2.9.8 -> rusty-v8 150.4.0 isn't on
-              # cache.nixos.org and fails to build from source. Give yt-dlp (pulled
-              # in by haruna) unstable's cached deno. Remove once stable's is cached.
-              (final: prev: { yt-dlp = prev.yt-dlp.override { deno = unstable.deno; }; })
             ];
           }
           home-manager.nixosModules.home-manager
