@@ -30,6 +30,7 @@
     ./system/nix-ld.nix
     ./system/nix-index.nix
     ./system/kernel.nix
+    ./system/virtualization.nix
     laminix.nixosModules.default
   ];
 
