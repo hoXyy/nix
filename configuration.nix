@@ -159,7 +159,6 @@
   # Enable Laminix for better KDE performance
   environment.laminix = {
     enable = true;
-    plasma = "none";
   };
 
   # Point <nixpkgs> (legacy nix-shell etc.) at the flake's nixpkgs instead of channels.
