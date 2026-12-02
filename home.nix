@@ -1,5 +1,7 @@
 {
   config,
+  osConfig,
+  lib,
   pkgs,
   unstable,
   flatpak,
@@ -55,9 +57,19 @@
     enable = true;
     entries = [
       "${unstable.discord}/share/applications/discord.desktop"
-      "${pkgs._1password-gui}/share/applications/1password.desktop"
     ];
   };
+
+  # 1Password: own entry so it starts in the tray and doesn't depend on the
+  # package's .desktop filename. Uses the NixOS module's (wrapped) package.
+  xdg.configFile."autostart/1password.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=1Password
+    Exec=${lib.getExe osConfig.programs._1password-gui.package} --silent
+    Icon=1password
+    X-GNOME-Autostart-enabled=true
+  '';
 
   # Fallback cursor
   home.file.".local/share/icons/default" = {
