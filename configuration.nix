@@ -98,7 +98,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   programs.zsh.enable = true;
@@ -193,6 +192,7 @@
     gparted
     fzf
     bat
+    config.services.pipewire.package.jack # pw-jack wrapper for JACK apps
   ];
 
   services.udev.packages = [
