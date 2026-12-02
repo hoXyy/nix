@@ -193,6 +193,7 @@
     fzf
     bat
     config.services.pipewire.package.jack # pw-jack wrapper for JACK apps
+    kdePackages.plasma-thunderbolt # Thunderbolt panel for KDE settings
   ];
 
   services.udev.packages = [
@@ -204,6 +205,9 @@
 
   # Enable fwupd
   services.fwupd.enable = true;
+
+  # Enable Bolt daemon for Thunderbolt
+  services.hardware.bolt.enable = true;
 
   # Fonts stuff
   fonts = {
