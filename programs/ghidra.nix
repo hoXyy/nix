@@ -1,4 +1,4 @@
-{ unstable, ... }:
+{ pkgs, ... }:
 
 {
   # Ghidra with the ReVa extension, which serves MCP from inside Ghidra
@@ -11,6 +11,6 @@
   # Ghidra it runs in; withExtensions keeps the two matched.
   programs.ghidra = {
     enable = true;
-    package = unstable.ghidra.withExtensions (exts: [ exts.reva ]);
+    package = pkgs.ghidra.withExtensions (exts: [ exts.reva ]);
   };
 }

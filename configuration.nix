@@ -5,7 +5,6 @@
 {
   config,
   pkgs,
-  unstable,
   laminix,
   ...
 }:
@@ -167,7 +166,7 @@
   # System packages to install
   environment.systemPackages = with pkgs; [
     micro-full
-    unstable.headsetcontrol
+    headsetcontrol
     fastfetch
     nvtopPackages.full
     tree
@@ -197,7 +196,7 @@
   ];
 
   services.udev.packages = [
-    unstable.headsetcontrol # Needed for headsetcontrol to work
+    pkgs.headsetcontrol # Needed for headsetcontrol to work
   ];
 
   # Enable Flatpak, needed for nix-flatpak to work
