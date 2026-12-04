@@ -38,7 +38,7 @@
       src = headset-battery-indicator-src;
       inherit (unstable) headsetcontrol;
     })
-    unstable.discord
+    discord
     android-tools
   ];
 
@@ -56,7 +56,7 @@
   xdg.autostart = {
     enable = true;
     entries = [
-      "${unstable.discord}/share/applications/discord.desktop"
+      "${pkgs.discord}/share/applications/discord.desktop"
     ];
   };
 
