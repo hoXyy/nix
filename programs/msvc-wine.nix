@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  unstable,
   ...
 }:
 
@@ -19,13 +18,8 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      # Wine from unstable: in nixpkgs 26.05, wine 11.0 ships wine-mono 10.0.0
-      # while it requires 10.4.1, so creating a prefix hangs on a "download
-      # Mono?" dialog. Unstable pairs it with the right Mono.
-      default = pkgs.callPackage ../pkgs/msvc-wine {
-        wine = unstable.wineWow64Packages.stableFull;
-      };
-      defaultText = lib.literalExpression "pkgs.callPackage ../pkgs/msvc-wine { wine = unstable.wineWow64Packages.stableFull; }";
+      default = pkgs.callPackage ../pkgs/msvc-wine { };
+      defaultText = lib.literalExpression "pkgs.callPackage ../pkgs/msvc-wine { }";
       description = "The msvc-wine package to use.";
     };
 

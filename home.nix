@@ -3,7 +3,6 @@
   osConfig,
   lib,
   pkgs,
-  unstable,
   flatpak,
   axolotl-src,
   headset-battery-indicator-src,
@@ -36,7 +35,6 @@
     (pkgs.callPackage ./pkgs/axolotl.nix { src = axolotl-src; })
     (pkgs.callPackage ./pkgs/headset-battery-indicator.nix {
       src = headset-battery-indicator-src;
-      inherit (unstable) headsetcontrol;
     })
     discord
     android-tools
