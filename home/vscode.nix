@@ -17,6 +17,10 @@ in
         astral-sh.ty
         esbenp.prettier-vscode
         github.github-vscode-theme
+        github.vscode-github-actions
+        livesplit.splitscript
+        redhat.vscode-yaml
+        tamasfe.even-better-toml
       ];
 
       userSettings = {
