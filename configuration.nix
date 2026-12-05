@@ -193,6 +193,7 @@
     bat
     config.services.pipewire.package.jack # pw-jack wrapper for JACK apps
     kdePackages.plasma-thunderbolt # Thunderbolt panel for KDE settings
+    pavucontrol
   ];
 
   services.udev.packages = [

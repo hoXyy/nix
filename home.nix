@@ -4,12 +4,14 @@
   lib,
   pkgs,
   flatpak,
-  axolotl-src,
-  headset-battery-indicator-src,
   llm-agents,
+  unstable,
   ...
 }:
 
+let
+  headset-battery-indicator = pkgs.callPackage ./pkgs/headset-battery-indicator.nix { };
+in
 {
   programs.home-manager.enable = true;
   home.username = "hoxi";
@@ -32,10 +34,8 @@
     nixfmt
     nil
     (pkgs.callPackage ./pkgs/vapor-theme.nix { })
-    (pkgs.callPackage ./pkgs/axolotl.nix { src = axolotl-src; })
-    (pkgs.callPackage ./pkgs/headset-battery-indicator.nix {
-      src = headset-battery-indicator-src;
-    })
+    (pkgs.callPackage ./pkgs/axolotl.nix { })
+    headset-battery-indicator
     discord
     android-tools
   ];
@@ -55,6 +55,8 @@
     enable = true;
     entries = [
       "${pkgs.discord}/share/applications/discord.desktop"
+      "${headset-battery-indicator}/share/applications/headset-battery-indicator.desktop"
+      "${unstable.steam}/share/applications/steam.desktop"
     ];
   };
 

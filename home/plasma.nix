@@ -34,6 +34,8 @@
                 "applications:discord.desktop"
                 "applications:com.mitchellh.ghostty.desktop"
                 "applications:code.desktop"
+                "applications:com.obsproject.Studio.desktop"
+                "applications:org.livesplit.LiveSplitOne.desktop"
                 "applications:spotify.desktop"
               ];
             };

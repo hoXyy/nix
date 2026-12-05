@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  src, # the axolotl-src flake input, which tracks the tip of main
+  fetchFromGitHub,
   cmake,
   ninja,
   pkg-config,
@@ -18,22 +18,22 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "axolotl";
-  # e.g. 0.1.6-unstable-2026-08-25: base version from CMakeLists.txt, date of the locked commit
-  version =
-    let
-      base = builtins.head (
-        builtins.match ".*project\\(Axolotl VERSION ([0-9.]+).*" (builtins.readFile "${src}/CMakeLists.txt")
-      );
-      date = src.lastModifiedDate;
-    in
-    "${base}-unstable-${builtins.substring 0 4 date}-${builtins.substring 4 2 date}-${builtins.substring 6 2 date}";
+  version = "0.1.6-unstable-2026-08-26";
 
-  inherit src;
+  src = fetchFromGitHub {
+    owner = "mooinglemur";
+    repo = "axolotl";
+    rev = "a7c2620b9f72a327e049a2f9750a8d21bc0f14dc";
+    fetchSubmodules = true;
+    hash = "sha256-G0Y9hVZOaEdqS5nphKXbumWknbg08/WFSYA+z9nSnXY=";
+  };
 
   # No .git in the store copy, so feed the commit hash to the version script directly
   postPatch = ''
     substituteInPlace tools/generate_version.cmake \
-      --replace-fail 'set(GIT_HASH "unknown")' 'set(GIT_HASH "${src.shortRev}")'
+      --replace-fail 'set(GIT_HASH "unknown")' 'set(GIT_HASH "${
+        builtins.substring 0 7 finalAttrs.src.rev
+      }")'
   '';
 
   nativeBuildInputs = [
