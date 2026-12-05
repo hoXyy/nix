@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "axolotl";
     rev = "a7c2620b9f72a327e049a2f9750a8d21bc0f14dc";
     fetchSubmodules = true;
-    hash = "sha256-3INB2BcztWS6asSLJUk+e/xwEWVjluQ8iTwDp4N27cw=";
+    hash = "sha256-G0Y9hVZOaEdqS5nphKXbumWknbg08/WFSYA+z9nSnXY=";
   };
 
   # No .git in the store copy, so feed the commit hash to the version script directly
