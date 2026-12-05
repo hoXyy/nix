@@ -1,18 +1,22 @@
 {
   lib,
   python3Packages,
-  src, # the headset-battery-indicator-src flake input, pinned to a release tag
+  fetchFromGitHub,
   qt6,
   headsetcontrol,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "headset-battery-indicator";
-  # Read from the source, so bumping the tag in flake.nix is all an update needs
-  version = (lib.importTOML "${src}/pyproject.toml").project.version;
+  version = "2.3.2";
   pyproject = true;
 
-  inherit src;
+  src = fetchFromGitHub {
+    owner = "ruflas";
+    repo = "headset-battery-indicator";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-e9o8ECUjmu+G8OgEKjtshs1mFz4EXh30xrwL5Fx3lcQ=";
+  };
 
   build-system = [ python3Packages.setuptools ];
 
@@ -20,7 +24,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   # PySide6 needs the Qt platform plugins (wayland/xcb) at runtime
   nativeBuildInputs = [ qt6.wrapQtAppsHook ];
-  buildInputs = [ qt6.qtbase qt6.qtwayland qt6.qtsvg ];
+  buildInputs = [
+    qt6.qtbase
+    qt6.qtwayland
+    qt6.qtsvg
+  ];
   dontWrapQtApps = true;
 
   # The app finds headsetcontrol with shutil.which, so put it on PATH

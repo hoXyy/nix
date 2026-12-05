@@ -4,17 +4,13 @@
   lib,
   pkgs,
   flatpak,
-  axolotl-src,
-  headset-battery-indicator-src,
   llm-agents,
   unstable,
   ...
 }:
 
 let
-  headset-battery-indicator = pkgs.callPackage ./pkgs/headset-battery-indicator.nix {
-    src = headset-battery-indicator-src;
-  };
+  headset-battery-indicator = pkgs.callPackage ./pkgs/headset-battery-indicator.nix { };
 in
 {
   programs.home-manager.enable = true;
@@ -38,7 +34,7 @@ in
     nixfmt
     nil
     (pkgs.callPackage ./pkgs/vapor-theme.nix { })
-    (pkgs.callPackage ./pkgs/axolotl.nix { src = axolotl-src; })
+    (pkgs.callPackage ./pkgs/axolotl.nix { })
     headset-battery-indicator
     discord
     android-tools

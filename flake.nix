@@ -37,16 +37,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    axolotl-src = {
-      url = "git+https://github.com/mooinglemur/axolotl?ref=main&submodules=1";
-      flake = false;
-    };
-
-    headset-battery-indicator-src = {
-      url = "github:ruflas/headset-battery-indicator/v2.3.2";
-      flake = false;
-    };
-
     livesplit-one-gtk = {
       url = "github:hoxyy/livesplit-one-gtk";
     };
@@ -62,8 +52,6 @@
       nix-flatpak,
       nix-index-database,
       plasma-manager,
-      axolotl-src,
-      headset-battery-indicator-src,
       livesplit-one-gtk,
       llm-agents,
       chaotic,
@@ -109,8 +97,6 @@
                 inherit
                   unstable
                   flatpak
-                  axolotl-src
-                  headset-battery-indicator-src
                   llm-agents
                   ;
               };

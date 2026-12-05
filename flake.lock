@@ -1,24 +1,5 @@
 {
   "nodes": {
-    "axolotl-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787720227,
-        "narHash": "sha256-3INB2BcztWS6asSLJUk+e/xwEWVjluQ8iTwDp4N27cw=",
-        "ref": "main",
-        "rev": "a7c2620b9f72a327e049a2f9750a8d21bc0f14dc",
-        "revCount": 236,
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/mooinglemur/axolotl"
-      },
-      "original": {
-        "ref": "main",
-        "submodules": true,
-        "type": "git",
-        "url": "https://github.com/mooinglemur/axolotl"
-      }
-    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -124,23 +105,6 @@
       "original": {
         "type": "tarball",
         "url": "https://flakehub.com/f/DeterminateSystems/flake-schemas/%3D0.5.0.tar.gz"
-      }
-    },
-    "headset-battery-indicator-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1790552504,
-        "narHash": "sha256-e9o8ECUjmu+G8OgEKjtshs1mFz4EXh30xrwL5Fx3lcQ=",
-        "owner": "ruflas",
-        "repo": "headset-battery-indicator",
-        "rev": "cea3b72946aa0d2afa815fb5d1822ebf94331097",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ruflas",
-        "ref": "v2.3.2",
-        "repo": "headset-battery-indicator",
-        "type": "github"
       }
     },
     "home-manager": {
@@ -403,9 +367,7 @@
     },
     "root": {
       "inputs": {
-        "axolotl-src": "axolotl-src",
         "chaotic": "chaotic",
-        "headset-battery-indicator-src": "headset-battery-indicator-src",
         "home-manager": "home-manager_2",
         "laminix": "laminix",
         "livesplit-one-gtk": "livesplit-one-gtk",
