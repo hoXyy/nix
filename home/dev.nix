@@ -23,5 +23,7 @@ in
     llmAgentsPackages.claude-code
     llmAgentsPackages.claude-desktop
     fnm
+    llmAgentsPackages.t3code
+    llmAgentsPackages.t3code-desktop
   ];
 }
