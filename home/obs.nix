@@ -2,11 +2,12 @@
   programs.obs-studio = {
     enable = true;
     package = unstable.obs-studio;
-    plugins = [
-      unstable.obs-studio-plugins.obs-tuna
-      unstable.obs-studio-plugins.obs-vkcapture
-      unstable.obs-studio-plugins.obs-text-pthread
-      unstable.obs-studio-plugins.obs-pipewire-audio-capture
+    plugins = with unstable; [
+      obs-studio-plugins.obs-tuna
+      obs-studio-plugins.obs-vkcapture
+      obs-studio-plugins.obs-text-pthread
+      obs-studio-plugins.obs-pipewire-audio-capture
+      obs-studio-plugins.obs-source-record
     ];
   };
 
