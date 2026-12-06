@@ -11,6 +11,7 @@
     "1password/custom_allowed_browsers" = {
       text = ''
         helium
+        zen
       '';
       mode = "0755";
     };
