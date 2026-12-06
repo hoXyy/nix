@@ -2,7 +2,7 @@ name: Update flake.lock
 
 on:
   schedule:
-    - cron: "0 4 * * *" # daily, 04:00 UTC
+    - cron: "36 4 * * *" # daily, 04:36 UTC (05:36 CET); off the hour to avoid GitHub dropping it
   workflow_dispatch:
 
 jobs:
