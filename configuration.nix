@@ -204,8 +204,13 @@
 
   # Fonts stuff
   fonts = {
+    enableDefaultPackages = true;
     packages = with pkgs; [
       nerd-fonts.jetbrains-mono
+      vista-fonts
+      corefonts
+      carlito
+      caladea
     ];
     fontDir.enable = true;
     fontconfig.useEmbeddedBitmaps = true;
