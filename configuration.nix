@@ -228,6 +228,12 @@
   # Enable fwupd
   services.fwupd.enable = true;
 
+  # Watch drive health and pop a desktop notification if a disk starts failing.
+  services.smartd = {
+    enable = true;
+    notifications.systembus-notify.enable = true;
+  };
+
   # Enable Bolt daemon for Thunderbolt
   services.hardware.bolt.enable = true;
 
