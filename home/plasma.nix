@@ -37,6 +37,7 @@
                 "applications:com.obsproject.Studio.desktop"
                 "applications:org.livesplit.LiveSplitOne.desktop"
                 "applications:steam.desktop"
+                "applications:com.fastmail.Fastmail.desktop"
                 "applications:spotify.desktop"
               ];
             };
