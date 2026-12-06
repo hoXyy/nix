@@ -72,8 +72,33 @@
     krdp
   ];
 
-  # Optimize space by linking identical files in the store
-  nix.optimise.automatic = true;
+  nix = {
+    optimise.automatic = true; # Optimize space by linking identical files in the store
+
+    # Run builds at the lowest CPU and I/O priority so rebuilds don't lag games or the desktop.
+    daemonCPUSchedPolicy = "idle";
+    daemonIOSchedClass = "idle";
+
+    settings = {
+      # Enable flakes and the new nix CLI.
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+
+      # Numtide binary cache for llm-agents.nix packages (flake nixConfig isn't applied system-wide).
+      extra-substituters = [ "https://cache.numtide.com" ];
+      extra-trusted-public-keys = [
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      ];
+
+      warn-dirty = false;
+
+      # Garbage-collect during builds if free space in the store drops below 10 GB.
+      min-free = 10 * 1024 * 1024 * 1024;
+      download-attempts = 3;
+    };
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -95,6 +120,21 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+  };
+
+  # Virtual microphone with noise suppression ("NoiseTorch Microphone").
+  programs.noisetorch.enable = true;
+
+  # Don't wait 90s on "A stop job is running..." at shutdown.
+  systemd.settings.Manager.DefaultTimeoutStopSec = "15s";
+
+  # Cap the persistent journal size.
+  services.journald.settings.Journal.SystemMaxUse = "500M";
+
+  # Let systemd-oomd kill a runaway process under memory pressure instead of the desktop freezing.
+  systemd.oomd = {
+    enableUserSlices = true;
+    enableSystemSlice = true;
   };
 
   programs.zsh.enable = true;
@@ -133,20 +173,6 @@
 
   # Enable Breeze cursors as the fallback
   xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
-
-  nix.settings = {
-    # Enable flakes and the new nix CLI.
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-
-    # Numtide binary cache for llm-agents.nix packages (flake nixConfig isn't applied system-wide).
-    extra-substituters = [ "https://cache.numtide.com" ];
-    extra-trusted-public-keys = [
-      "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-    ];
-  };
 
   # Enable Laminix for better KDE performance
   environment.laminix = {
@@ -187,6 +213,9 @@
     config.services.pipewire.package.jack # pw-jack wrapper for JACK apps
     kdePackages.plasma-thunderbolt # Thunderbolt panel for KDE settings
     pavucontrol
+    firefoxpwa
+    avidemux
+    imagemagick
   ];
 
   services.udev.packages = [
@@ -227,6 +256,19 @@
 
   environment.sessionVariables = {
     __GL_SHADER_DISK_CACHE_SIZE = "10000000000"; # GPU shader cache size
+
+    # Opt out of telemetry in dev tools that honor these.
+    DO_NOT_TRACK = "1";
+    GH_TELEMETRY = "0";
+    DOTNET_CLI_TELEMETRY_OPTOUT = "1";
+    NEXT_TELEMETRY_DISABLED = "1";
+    ASTRO_TELEMETRY_DISABLED = "1";
+    VERCEL_TELEMETRY_DISABLED = "1";
+    STORYBOOK_DISABLE_TELEMETRY = "1";
+    YARN_ENABLE_TELEMETRY = "0";
+    WRANGLER_SEND_METRICS = "false";
+    CHECKPOINT_DISABLE = "1";
+    FLUTTER_SUPPRESS_ANALYTICS = "true";
   };
 
   # Some programs need SUID wrappers, can be configured further or are

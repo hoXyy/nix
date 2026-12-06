@@ -68,6 +68,7 @@ in
         "frankerfacez@frankerfacez.com" = amo "frankerfacez";
         "firefox-extension@steamdb.info" = amo "steam-database";
         "plasma-browser-integration@kde.org" = amoPrivate "plasma-integration";
+        "firefoxpwa@filips.si" = amo "pwas-for-firefox";
       };
 
       Preferences = {
@@ -85,11 +86,16 @@ in
         # Pages kept fully in memory for instant back/forward. The default
         # (-1) scales with RAM, so 8 here; 2 still covers the usual back-and-forth.
         "browser.sessionhistory.max_total_viewers" = 2;
+
+        "zen.urlbar.behavior" = "float";
+        "zen.welcome-screen.seen" = true;
       };
     };
 
-    # Plasma 6 only wires up its native messaging host for Firefox automatically.
-    nativeMessagingHosts = [ pkgs.kdePackages.plasma-browser-integration ];
+    nativeMessagingHosts = [
+      pkgs.kdePackages.plasma-browser-integration
+      pkgs.firefoxpwa
+    ];
 
     profiles.default = {
       # Adopt the profile Zen created on first launch instead of making a new one.
@@ -101,6 +107,14 @@ in
         "uBlock0@raymondhill.net"
         "{d634138d-c276-4fc8-924b-40a0ea21d284}"
       ];
+
+      sine = {
+        enable = true;
+        mods = [
+          "floating-findbar"
+          "floating-statusbar"
+        ];
+      };
     };
   };
 }
