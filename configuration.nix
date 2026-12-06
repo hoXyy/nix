@@ -20,7 +20,6 @@
     ./system/asus.nix
     ./programs/games.nix
     ./programs/msvc-wine.nix
-    ./programs/browser.nix
     ./programs/1password.nix
     ./programs/livesplit.nix
     ./programs/ghidra.nix

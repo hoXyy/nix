@@ -1,5 +1,7 @@
+{ pkgs, zen-browser, ... }:
+
 let
-  # Force-install an extension from addons.mozilla.org; Firefox keeps it updated.
+  # Force-install an extension from addons.mozilla.org; Zen keeps it updated.
   amo = slug: {
     install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
     installation_mode = "force_installed";
@@ -8,25 +10,17 @@ let
   amoPrivate = slug: amo slug // { private_browsing = true; };
 in
 {
-  programs.firefox = {
+  imports = [ zen-browser.homeModules.beta ];
+
+  programs.zen-browser = {
     enable = true;
 
+    # Reference: https://mozilla.github.io/policy-templates/
     policies = {
       DisableTelemetry = true;
       DisableFirefoxStudies = true;
       DisablePocket = true;
       DontCheckDefaultBrowser = true;
-
-      FirefoxHome = {
-        SponsoredTopSites = false;
-        SponsoredPocket = false;
-        Pocket = false;
-      };
-
-      FirefoxSuggest = {
-        SponsoredSuggestions = false;
-        ImproveSuggest = false;
-      };
 
       UserMessaging = {
         ExtensionRecommendations = false;
@@ -55,7 +49,7 @@ in
       SearchEngines.Add = [
         {
           Name = "Nix Packages";
-          URLTemplate = "https://search.nixos.org/packages?channel=26.05&query={searchTerms}";
+          URLTemplate = "https://search.nixos.org/packages?channel=26.11&query={searchTerms}";
           IconURL = "https://nixos.org/favicon.ico";
           Alias = "@np";
         }
@@ -71,16 +65,37 @@ in
         "uBlock0@raymondhill.net" = amoPrivate "ublock-origin";
         "{d634138d-c276-4fc8-924b-40a0ea21d284}" = amoPrivate "1password-x-password-manager";
         "sponsorBlocker@ajay.app" = amo "sponsorblock";
-        "ATBC@EasonWong" = amo "adaptive-tab-bar-colour";
         "frankerfacez@frankerfacez.com" = amo "frankerfacez";
         "firefox-extension@steamdb.info" = amo "steam-database";
         "plasma-browser-integration@kde.org" = amoPrivate "plasma-integration";
       };
+
+      Preferences = {
+        "privacy.globalprivacycontrol.enabled" = true;
+        "browser.aboutConfig.showWarning" = false;
+
+        # Unload background tabs (idle 10+ min) when the system runs low on
+        # memory. Already the default on Windows/macOS, off on Linux.
+        "browser.tabs.unloadOnLowMemory" = true;
+        # Pages kept fully in memory for instant back/forward. The default
+        # (-1) scales with RAM, so 8 here; 2 still covers the usual back-and-forth.
+        "browser.sessionhistory.max_total_viewers" = 2;
+      };
     };
 
-    preferences = {
-      "privacy.globalprivacycontrol.enabled" = true;
-      "browser.aboutConfig.showWarning" = false;
+    # Plasma 6 only wires up its native messaging host for Firefox automatically.
+    nativeMessagingHosts = [ pkgs.kdePackages.plasma-browser-integration ];
+
+    profiles.default = {
+      # Adopt the profile Zen created on first launch instead of making a new one.
+      name = "Default Profile";
+      path = "4e40cktn.Default Profile";
+
+      # Applied on switch while Zen is closed.
+      extensionButtons."zen-sidebar-top-buttons" = [
+        "uBlock0@raymondhill.net"
+        "{d634138d-c276-4fc8-924b-40a0ea21d284}"
+      ];
     };
   };
 }

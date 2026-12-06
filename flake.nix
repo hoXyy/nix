@@ -40,6 +40,12 @@
     livesplit-one-gtk = {
       url = "github:hoxyy/livesplit-one-gtk";
     };
+
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =
@@ -55,6 +61,7 @@
       livesplit-one-gtk,
       llm-agents,
       chaotic,
+      zen-browser,
       laminix,
       ...
     }:
@@ -98,6 +105,7 @@
                   unstable
                   flatpak
                   llm-agents
+                  zen-browser
                   ;
               };
               sharedModules = [ plasma-manager.homeModules.plasma-manager ];
