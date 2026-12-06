@@ -28,4 +28,11 @@ in
     gh
     bruno
   ];
+
+  # Auto-load a project's dev shell / .envrc on cd; nix-direnv caches it.
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+  };
 }

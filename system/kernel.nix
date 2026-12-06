@@ -25,6 +25,9 @@
       "nvidia_drm"
     ];
 
+    # Expose /dev/ntsync so Proton can use native NT sync primitives (less stutter).
+    kernelModules = [ "ntsync" ];
+
     # Disable powersaving on Wi-Fi card
     extraModprobeConfig = ''
       options rtw89_core disable_ps_mode=y

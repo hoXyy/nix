@@ -4,7 +4,8 @@
     # Force XWayland
     package = pkgs.symlinkJoin {
       name = "obs-studio-xwayland";
-      paths = [ pkgs.obs-studio ];
+      # cudaSupport gives obs-nvenc-test the driver runpath; without it NVENC is reported unsupported.
+      paths = [ (pkgs.obs-studio.override { cudaSupport = true; }) ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/obs --set QT_QPA_PLATFORM xcb
