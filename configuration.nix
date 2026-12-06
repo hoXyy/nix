@@ -110,11 +110,6 @@
       "wheel"
       "input"
     ];
-    packages = with pkgs; [
-      kdePackages.kate
-      kdePackages.kcalc
-      kdePackages.filelight
-    ];
     shell = pkgs.zsh;
   };
 

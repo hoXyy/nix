@@ -38,6 +38,9 @@ in
     headset-battery-indicator
     discord
     android-tools
+    kdePackages.kate
+    kdePackages.kcalc
+    kdePackages.filelight
   ];
 
   # Set up NH
