@@ -25,7 +25,6 @@ in
     ./home/vscode.nix
     ./home/flatpak.nix
     ./home/plasma.nix
-    ./home/ghostty.nix
   ];
 
   home.packages = with pkgs; [
@@ -38,6 +37,9 @@ in
     headset-battery-indicator
     discord
     android-tools
+    kdePackages.kate
+    kdePackages.kcalc
+    kdePackages.filelight
   ];
 
   # Set up NH

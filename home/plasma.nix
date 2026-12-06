@@ -32,10 +32,11 @@
                 "preferred://browser"
                 "preferred://filemanager"
                 "applications:discord.desktop"
-                "applications:com.mitchellh.ghostty.desktop"
+                "applications:org.kde.konsole.desktop"
                 "applications:code.desktop"
                 "applications:com.obsproject.Studio.desktop"
                 "applications:org.livesplit.LiveSplitOne.desktop"
+                "applications:steam.desktop"
                 "applications:spotify.desktop"
               ];
             };
@@ -66,5 +67,18 @@
         acceleration = 0.4;
       }
     ];
+  };
+
+  programs.konsole = {
+    enable = true;
+    defaultProfile = "Vapor";
+
+    profiles.Vapor = {
+      colorScheme = "Vapor";
+      font = {
+        name = "JetBrainsMono Nerd Font";
+        size = 11;
+      };
+    };
   };
 }

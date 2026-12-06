@@ -71,7 +71,6 @@
     discover
     khelpcenter
     krdp
-    konsole
   ];
 
   # Optimize space by linking identical files in the store
@@ -110,24 +109,19 @@
       "wheel"
       "input"
     ];
-    packages = with pkgs; [
-      kdePackages.kate
-      kdePackages.kcalc
-      kdePackages.filelight
-    ];
     shell = pkgs.zsh;
   };
 
-  # Set Ghostty as default terminal
+  # Set Konsole as default terminal
   xdg.terminal-exec = {
     enable = true;
     settings = {
       KDE = [
-        "com.mitchellh.ghostty.desktop"
+        "org.kde.konsole.desktop"
       ];
 
       default = [
-        "com.mitchellh.ghostty.desktop"
+        "org.kde.konsole.desktop"
       ];
     };
   };
