@@ -36,6 +36,7 @@
                 "applications:code.desktop"
                 "applications:com.obsproject.Studio.desktop"
                 "applications:org.livesplit.LiveSplitOne.desktop"
+                "applications:steam.desktop"
                 "applications:spotify.desktop"
               ];
             };
