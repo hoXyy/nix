@@ -25,5 +25,7 @@ in
     fnm
     llmAgentsPackages.t3code
     llmAgentsPackages.t3code-desktop
+    gh
+    bruno
   ];
 }
