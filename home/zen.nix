@@ -74,6 +74,11 @@ in
         "privacy.globalprivacycontrol.enabled" = true;
         "browser.aboutConfig.showWarning" = false;
 
+        # Always start fresh: Zen defaults to restoring the last session (3),
+        # and don't offer to restore after a crash either.
+        "browser.startup.page" = 1;
+        "browser.sessionstore.resume_from_crash" = false;
+
         # Unload background tabs (idle 10+ min) when the system runs low on
         # memory. Already the default on Windows/macOS, off on Linux.
         "browser.tabs.unloadOnLowMemory" = true;
