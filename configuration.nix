@@ -55,7 +55,7 @@
     WallpaperPluginId=org.kde.image
 
     [Greeter][Wallpaper][org.kde.image][General]
-    Image=file://${./home/wallpaper.jpg}
+    Image=file://${./home/wallpaper.png}
   '';
 
   # Enable Plasma
