@@ -3,6 +3,9 @@
 
   services.flatpak = {
     enable = true;
-    packages = [ "it.mijorus.gearlever" ];
+    packages = [
+      "it.mijorus.gearlever"
+      "com.fastmail.Fastmail"
+    ];
   };
 }
