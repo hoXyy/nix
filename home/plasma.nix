@@ -72,5 +72,13 @@
   programs.konsole = {
     enable = true;
     defaultProfile = "Vapor";
+
+    profiles.Vapor = {
+      colorScheme = "Vapor";
+      font = {
+        name = "JetBrainsMono Nerd Font";
+        size = 11;
+      };
+    };
   };
 }
