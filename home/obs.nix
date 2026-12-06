@@ -1,26 +1,21 @@
-{ unstable, ... }: {
+{ pkgs, ... }: {
   programs.obs-studio = {
     enable = true;
-    package = unstable.obs-studio;
-    plugins = with unstable; [
-      obs-studio-plugins.obs-tuna
-      obs-studio-plugins.obs-vkcapture
-      obs-studio-plugins.obs-text-pthread
-      obs-studio-plugins.obs-pipewire-audio-capture
-      obs-studio-plugins.obs-source-record
+    # Force XWayland
+    package = pkgs.symlinkJoin {
+      name = "obs-studio-xwayland";
+      paths = [ pkgs.obs-studio ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/obs --set QT_QPA_PLATFORM xcb
+      '';
+    };
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-tuna
+      obs-vkcapture
+      obs-text-pthread
+      obs-pipewire-audio-capture
+      obs-source-record
     ];
-  };
-
-  # Custom desktop entry for XWayland
-  xdg.desktopEntries."com.obsproject.Studio" = {
-    name = "OBS Studio";
-    genericName = "Streaming/Recording Software";
-    exec = "env QT_QPA_PLATFORM=xcb obs";
-    icon = "com.obsproject.Studio";
-    categories = [
-      "AudioVideo"
-      "Recorder"
-    ];
-    settings.StartupWMClass = "obs";
   };
 }
