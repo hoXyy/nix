@@ -32,7 +32,7 @@
                 "preferred://browser"
                 "preferred://filemanager"
                 "applications:discord.desktop"
-                "applications:com.mitchellh.ghostty.desktop"
+                "applications:org.kde.konsole.desktop"
                 "applications:code.desktop"
                 "applications:com.obsproject.Studio.desktop"
                 "applications:org.livesplit.LiveSplitOne.desktop"
@@ -67,5 +67,10 @@
         acceleration = 0.4;
       }
     ];
+  };
+
+  programs.konsole = {
+    enable = true;
+    defaultProfile = "Vapor";
   };
 }

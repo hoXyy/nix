@@ -25,7 +25,6 @@ in
     ./home/vscode.nix
     ./home/flatpak.nix
     ./home/plasma.nix
-    ./home/ghostty.nix
   ];
 
   home.packages = with pkgs; [
