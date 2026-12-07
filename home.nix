@@ -16,6 +16,7 @@ in
   programs.home-manager.enable = true;
   home.username = "hoxi";
   home.homeDirectory = "/home/hoxi";
+  home.file.".face.icon".source = ./home/avatar.jpg;
 
   imports = [
     ./home/zsh.nix
