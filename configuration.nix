@@ -58,6 +58,14 @@
     Image=file://${./home/wallpaper.png}
   '';
 
+  # User avatar (login screen, lock screen, kickoff, System Settings).
+  systemd.tmpfiles.rules = [
+    "d /var/lib/AccountsService/icons 0755 root root -"
+    "d /var/lib/AccountsService/users 0700 root root -"
+    "C+ /var/lib/AccountsService/icons/hoxi 0644 root root - ${./home/avatar.jpg}"
+    "f+ /var/lib/AccountsService/users/hoxi 0600 root root - [User]\\nIcon=/var/lib/AccountsService/icons/hoxi\\n"
+  ];
+
   # Enable Plasma
   services.desktopManager.plasma6 = {
     enable = true;
