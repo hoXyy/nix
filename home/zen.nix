@@ -111,7 +111,6 @@ in
       sine = {
         enable = true;
         mods = [
-          "floating-findbar"
           "floating-statusbar"
         ];
       };

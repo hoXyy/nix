@@ -73,6 +73,7 @@ in
     vulkan-tools
     mangohud # FPS / frametime overlay: `mangohud %command%`
     mangojuice # GUI for MangoHud's config
+    chatterino7
     dlss-swapper
   ];
 }

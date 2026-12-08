@@ -28,7 +28,7 @@ in
   ];
 
   home.packages = with pkgs; [
-    haruna
+    mpv
     spotify
     nixfmt
     nil
