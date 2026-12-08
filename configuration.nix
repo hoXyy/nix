@@ -293,6 +293,9 @@
     enableSSHSupport = false;
   };
 
+  # Enable redist firmware
+  hardware.enableRedistributableFirmware = true;
+
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
