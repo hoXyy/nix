@@ -1,5 +1,5 @@
-{ flatpak, ... }: {
-  imports = [ "${flatpak}/modules/home-manager.nix" ];
+{ inputs, ... }: {
+  imports = [ "${inputs.nix-flatpak}/modules/home-manager.nix" ];
 
   services.flatpak = {
     enable = true;

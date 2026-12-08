@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  llm-agents,
+  inputs,
   ...
 }:
 
@@ -16,7 +16,7 @@ let
         done
       '';
 
-  llmAgentsPackages = llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  llmAgentsPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 
   # Inside a distrobox container, drop Nix-specific library paths that break the
   # distro's own apps, and put the container's /usr first with the host tools after.

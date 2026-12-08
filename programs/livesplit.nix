@@ -1,11 +1,11 @@
 {
   pkgs,
-  livesplit-one-gtk,
+  inputs,
   ...
 }:
 
 let
-  livesplit-one-gtk-pkg = livesplit-one-gtk.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  livesplit-one-gtk-pkg = inputs.livesplit-one-gtk.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   environment.systemPackages = [ livesplit-one-gtk-pkg ];

@@ -3,8 +3,6 @@
   osConfig,
   lib,
   pkgs,
-  flatpak,
-  llm-agents,
   unstable,
   ...
 }:
