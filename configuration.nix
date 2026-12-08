@@ -5,7 +5,7 @@
 {
   config,
   pkgs,
-  laminix,
+  inputs,
   ...
 }:
 
@@ -29,7 +29,7 @@
     ./system/nix-index.nix
     ./system/kernel.nix
     ./system/virtualization.nix
-    laminix.nixosModules.default
+    inputs.laminix.nixosModules.default
   ];
 
   # Use the systemd-boot EFI boot loader.

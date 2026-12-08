@@ -49,20 +49,11 @@
   };
 
   outputs =
-    {
+    inputs@{
       self,
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
-      nix-vscode-extensions,
-      nix-flatpak,
-      nix-index-database,
-      plasma-manager,
-      livesplit-one-gtk,
-      llm-agents,
-      chaotic,
-      zen-browser,
-      laminix,
       ...
     }:
     let
@@ -71,27 +62,20 @@
         inherit system;
         config.allowUnfree = true;
       };
-      flatpak = nix-flatpak;
     in
     {
       nixosConfigurations.hoxi-nixos = nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = {
-          inherit
-            unstable
-            livesplit-one-gtk
-            laminix
-            ;
-        };
+        specialArgs = { inherit inputs unstable; };
         modules = [
           ./configuration.nix
-          nix-index-database.nixosModules.default
-          chaotic.nixosModules.nyx-cache
-          chaotic.nixosModules.nyx-overlay
-          chaotic.nixosModules.nyx-registry
+          inputs.nix-index-database.nixosModules.default
+          inputs.chaotic.nixosModules.nyx-cache
+          inputs.chaotic.nixosModules.nyx-overlay
+          inputs.chaotic.nixosModules.nyx-registry
           {
             nixpkgs.overlays = [
-              nix-vscode-extensions.overlays.default
+              inputs.nix-vscode-extensions.overlays.default
             ];
           }
           home-manager.nixosModules.home-manager
@@ -100,20 +84,15 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "hm-backup";
-              extraSpecialArgs = {
-                inherit
-                  unstable
-                  flatpak
-                  llm-agents
-                  zen-browser
-                  ;
-              };
-              sharedModules = [ plasma-manager.homeModules.plasma-manager ];
+              extraSpecialArgs = { inherit inputs unstable; };
+              sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
               users.hoxi = import ./home.nix;
             };
           }
         ];
       };
+
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
 
       # Used in CI
       checks.${system} =

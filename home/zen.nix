@@ -1,4 +1,4 @@
-{ pkgs, zen-browser, ... }:
+{ pkgs, inputs, ... }:
 
 let
   # Force-install an extension from addons.mozilla.org; Zen keeps it updated.
@@ -10,7 +10,7 @@ let
   amoPrivate = slug: amo slug // { private_browsing = true; };
 in
 {
-  imports = [ zen-browser.homeModules.beta ];
+  imports = [ inputs.zen-browser.homeModules.beta ];
 
   programs.zen-browser = {
     enable = true;
