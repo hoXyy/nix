@@ -36,6 +36,11 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 10;
+  # Don't allow editing the kernel command line at boot (`init=/bin/sh` = root shell).
+  boot.loader.systemd-boot.editor = false;
+
+  # Wipe /tmp on every boot.
+  boot.tmp.cleanOnBoot = true;
 
   # Enable NTFS and exFAT support.
   boot.supportedFilesystems = [
@@ -105,6 +110,9 @@
       # Garbage-collect during builds if free space in the store drops below 10 GB.
       min-free = 10 * 1024 * 1024 * 1024;
       download-attempts = 3;
+
+      # Show more of a failed build's log (default 25 lines).
+      log-lines = 50;
     };
   };
 
@@ -138,6 +146,17 @@
 
   # Cap the persistent journal size.
   services.journald.settings.Journal.SystemMaxUse = "500M";
+
+  # Delete crash dumps older than 3 days (`coredumpctl list` shows recent ones).
+  systemd.tmpfiles.settings."10-coredump-cleanup"."/var/lib/systemd/coredump".e.age = "3d";
+
+  # Enter the sudo password once for all terminals, not per terminal.
+  security.sudo.extraConfig = ''
+    Defaults timestamp_type=global
+  '';
+
+  # Index man pages so `man -k` / `apropos` work.
+  documentation.man.cache.enable = true;
 
   # Let systemd-oomd kill a runaway process under memory pressure instead of the desktop freezing.
   systemd.oomd = {
