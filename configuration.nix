@@ -36,6 +36,11 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 10;
+  # Don't allow editing the kernel command line at boot (`init=/bin/sh` = root shell).
+  boot.loader.systemd-boot.editor = false;
+
+  # Wipe /tmp on every boot.
+  boot.tmp.cleanOnBoot = true;
 
   # Enable NTFS and exFAT support.
   boot.supportedFilesystems = [
