@@ -147,6 +147,17 @@
   # Cap the persistent journal size.
   services.journald.settings.Journal.SystemMaxUse = "500M";
 
+  # Delete crash dumps older than 3 days (`coredumpctl list` shows recent ones).
+  systemd.tmpfiles.settings."10-coredump-cleanup"."/var/lib/systemd/coredump".e.age = "3d";
+
+  # Enter the sudo password once for all terminals, not per terminal.
+  security.sudo.extraConfig = ''
+    Defaults timestamp_type=global
+  '';
+
+  # Index man pages so `man -k` / `apropos` work.
+  documentation.man.cache.enable = true;
+
   # Let systemd-oomd kill a runaway process under memory pressure instead of the desktop freezing.
   systemd.oomd = {
     enableUserSlices = true;
