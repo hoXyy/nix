@@ -105,6 +105,9 @@
       # Garbage-collect during builds if free space in the store drops below 10 GB.
       min-free = 10 * 1024 * 1024 * 1024;
       download-attempts = 3;
+
+      # Show more of a failed build's log (default 25 lines).
+      log-lines = 50;
     };
   };
 
