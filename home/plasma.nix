@@ -75,6 +75,9 @@
     defaultProfile = "Vapor";
 
     profiles.Vapor = {
+      # Explicit, so a Konsole that inherited Steam's environment (SHELL=/bin/bash),
+      # e.g. opened from a "Browse local files" Dolphin, still starts zsh.
+      command = "/run/current-system/sw/bin/zsh";
       colorScheme = "Vapor";
       font = {
         name = "JetBrainsMono Nerd Font";

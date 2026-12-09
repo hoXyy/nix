@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ lib, pkgs, ... }: {
   home.packages = with pkgs; [
     eza # ls
     fd # find
@@ -27,6 +27,11 @@
 
   programs.zsh = {
     enable = true;
+    # Apps started from Steam inherit SHELL=/bin/bash, which doesn't exist on NixOS
+    # and breaks anything that shells out via $SHELL (lazygit, editors, ...).
+    envExtra = lib.mkBefore ''
+      [[ -x $SHELL ]] || export SHELL=/run/current-system/sw/bin/zsh
+    '';
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
