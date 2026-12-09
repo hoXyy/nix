@@ -27,6 +27,8 @@
         libxdamage
         libxshmfence
         libxkbcommon
+        libice # Avalonia (X11 session management)
+        libsm
 
         # GTK / desktop
         glib
