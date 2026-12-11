@@ -35,6 +35,8 @@ in
     (pkgs.callPackage ./pkgs/vapor-theme.nix { })
     (pkgs.callPackage ./pkgs/axolotl.nix { })
     headset-battery-indicator
+    # Only for WebHID tools like the Keychron Launcher; Zen stays the default.
+    (ungoogled-chromium.override { commandLineArgs = [ "--no-default-browser-check" ]; })
     discord
     android-tools
     kdePackages.kate

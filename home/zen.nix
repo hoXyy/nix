@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ lib, pkgs, inputs, ... }:
 
 let
   # Force-install an extension from addons.mozilla.org; Zen keeps it updated.
@@ -11,6 +11,27 @@ let
 in
 {
   imports = [ inputs.zen-browser.homeModules.beta ];
+
+  # Pin Zen as the default browser. Home Manager makes ~/.config/mimeapps.list
+  # read-only, so other browsers (or KDE) can't quietly take over; any other
+  # handler you want has to be listed here too.
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications =
+      lib.genAttrs [
+        "text/html"
+        "application/xhtml+xml"
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+        "x-scheme-handler/about"
+        "x-scheme-handler/unknown"
+      ] (_: "zen-beta.desktop")
+      // {
+        "x-scheme-handler/bruno" = "bruno.desktop";
+        "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+        "x-scheme-handler/t3code" = "com.t3tools.T3Code.desktop";
+      };
+  };
 
   programs.zen-browser = {
     enable = true;

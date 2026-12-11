@@ -28,6 +28,7 @@
     ./system/nix-ld.nix
     ./system/nix-index.nix
     ./system/kernel.nix
+    ./system/udev.nix
     ./system/virtualization.nix
     inputs.laminix.nixosModules.default
   ];
@@ -243,10 +244,6 @@
     firefoxpwa
     avidemux
     imagemagick
-  ];
-
-  services.udev.packages = [
-    pkgs.headsetcontrol # Needed for headsetcontrol to work
   ];
 
   # Enable Flatpak, needed for nix-flatpak to work
