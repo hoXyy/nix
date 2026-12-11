@@ -1,8 +1,4 @@
 { pkgs, ... }:
-let
-  sh = pkgs.runtimeShell;
-  hdaPowerSave = "/sys/module/snd_hda_intel/parameters/power_save";
-in
 {
   # Use CachyOS kernel.
   boot = {
@@ -64,12 +60,4 @@ in
   # empty and reclaim the memory (CachyOS default).
   systemd.tmpfiles.settings."10-thp-shrinker"."/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none"."w!".argument =
     "409";
-
-  # Turn off HD-Audio power saving while on AC, so sound doesn't pop or cut in after
-  # silence; restore the 10s default on battery (CachyOS default, simplified).
-  services.udev.extraRules = ''
-    ACTION=="add", SUBSYSTEM=="sound", KERNEL=="card*", DRIVERS=="snd_hda_intel", RUN+="${sh} -c 'grep -qx 1 /sys/class/power_supply/ADP0/online && echo 0 > ${hdaPowerSave} || true'"
-    SUBSYSTEM=="power_supply", KERNEL=="ADP0", ENV{POWER_SUPPLY_ONLINE}=="1", TEST=="${hdaPowerSave}", RUN+="${sh} -c 'echo 0 > ${hdaPowerSave}'"
-    SUBSYSTEM=="power_supply", KERNEL=="ADP0", ENV{POWER_SUPPLY_ONLINE}=="0", TEST=="${hdaPowerSave}", RUN+="${sh} -c 'echo 10 > ${hdaPowerSave}'"
-  '';
 }
