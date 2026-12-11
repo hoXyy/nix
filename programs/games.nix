@@ -66,7 +66,7 @@ in
           gamemode
         ];
     })
-    unstable.chiaki-ng
+    chiaki-ng
     unstable.ppsspp
     unstable.rpcs3
     unstable.pcsx2
