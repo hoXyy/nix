@@ -50,10 +50,12 @@ in
 
   # sched_ext: CachyOS's latency-focused gaming scheduler. The kernel falls back to
   # its own scheduler if it crashes; `scxctl` switches schedulers live.
-  services.scx-loader = {
-    enable = true;
-    config.default_sched = "scx_lavd";
-  };
+  /*
+    services.scx-loader = {
+      enable = true;
+      config.default_sched = "scx_lavd";
+    };
+  */
 
   environment.systemPackages = with pkgs; [
     unstable.archipelago
