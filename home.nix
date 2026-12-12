@@ -22,6 +22,7 @@ in
     ./home/obs.nix
     ./home/dev.nix
     ./home/vscode.nix
+    ./home/zed.nix
     ./home/flatpak.nix
     ./home/plasma.nix
   ];
@@ -37,7 +38,6 @@ in
     discord
     android-tools
     kdePackages.kate
-    kdePackages.kcalc
     kdePackages.filelight
   ];
 
