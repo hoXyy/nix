@@ -34,6 +34,7 @@
                 "applications:discord.desktop"
                 "applications:org.kde.konsole.desktop"
                 "applications:code.desktop"
+                "applications:dev.zed.Zed.desktop"
                 "applications:com.obsproject.Studio.desktop"
                 "applications:org.livesplit.LiveSplitOne.desktop"
                 "applications:steam.desktop"
