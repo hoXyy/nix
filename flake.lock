@@ -107,6 +107,26 @@
         "url": "https://flakehub.com/f/DeterminateSystems/flake-schemas/%3D0.5.0.tar.gz"
       }
     },
+    "helium": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796910158,
+        "narHash": "sha256-2NkKnliVpp60sgF4/u5adZOU20A3Jfz0x4WuoxfxR7w=",
+        "owner": "oxcl",
+        "repo": "nix-flake-helium-browser",
+        "rev": "8d7d83c3a3f3ba0b810a211f33664d6e49f4d412",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxcl",
+        "repo": "nix-flake-helium-browser",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -368,6 +388,7 @@
     "root": {
       "inputs": {
         "chaotic": "chaotic",
+        "helium": "helium",
         "home-manager": "home-manager_2",
         "laminix": "laminix",
         "livesplit-one-gtk": "livesplit-one-gtk",

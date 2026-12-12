@@ -30,6 +30,7 @@
     ./system/kernel.nix
     ./system/udev.nix
     ./system/virtualization.nix
+    ./system/browser.nix
     inputs.laminix.nixosModules.default
   ];
 

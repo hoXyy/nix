@@ -41,10 +41,9 @@
       url = "github:hoxyy/livesplit-one-gtk";
     };
 
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
+    helium = {
+      url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
     };
   };
 
