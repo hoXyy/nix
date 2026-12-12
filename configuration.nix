@@ -85,6 +85,7 @@
     discover
     khelpcenter
     krdp
+    kcalc
   ];
 
   nix = {
@@ -242,9 +243,9 @@
     config.services.pipewire.package.jack # pw-jack wrapper for JACK apps
     kdePackages.plasma-thunderbolt # Thunderbolt panel for KDE settings
     pavucontrol
-    firefoxpwa
     avidemux
     imagemagick
+    kdePackages.kalk
   ];
 
   # Enable Flatpak, needed for nix-flatpak to work
