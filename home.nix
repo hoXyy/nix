@@ -35,7 +35,7 @@ in
     (pkgs.callPackage ./pkgs/vapor-theme.nix { })
     (pkgs.callPackage ./pkgs/axolotl.nix { })
     headset-battery-indicator
-    discord
+    unstable.discord
     android-tools
     kdePackages.kate
     kdePackages.filelight
@@ -56,7 +56,7 @@ in
   xdg.autostart = {
     enable = true;
     entries = [
-      "${pkgs.discord}/share/applications/discord.desktop"
+      "${unstable.discord}/share/applications/discord.desktop"
       "${headset-battery-indicator}/share/applications/headset-battery-indicator.desktop"
       "${unstable.steam}/share/applications/steam.desktop"
     ];
