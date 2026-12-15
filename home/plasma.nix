@@ -7,7 +7,10 @@
     kscreenlocker.appearance.wallpaper = config.programs.plasma.workspace.wallpaper;
 
     workspace = {
-      lookAndFeel = "com.valve.vapor.desktop";
+      # Breeze Dark for window decorations, cursors and Plasma style; Catppuccin colors on top
+      lookAndFeel = "org.kde.breezedark.desktop";
+      colorScheme = "CatppuccinMochaMauve";
+      cursor.theme = "breeze_cursors";
       wallpaper = "${./wallpaper.png}";
     };
 
@@ -73,13 +76,13 @@
 
   programs.konsole = {
     enable = true;
-    defaultProfile = "Vapor";
+    defaultProfile = "Catppuccin";
 
-    profiles.Vapor = {
+    profiles.Catppuccin = {
       # Explicit, so a Konsole that inherited Steam's environment (SHELL=/bin/bash),
       # e.g. opened from a "Browse local files" Dolphin, still starts zsh.
       command = "/run/current-system/sw/bin/zsh";
-      colorScheme = "Vapor";
+      colorScheme = "catppuccin-mocha";
       font = {
         name = "JetBrainsMono Nerd Font";
         size = 11;

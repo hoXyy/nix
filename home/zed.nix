@@ -9,12 +9,9 @@
     extensions = [
       "nix"
       "toml"
-      "github-theme"
     ];
 
     userSettings = {
-      theme = "GitHub Dark";
-
       buffer_font_family = "JetBrainsMono Nerd Font";
       ui_font_family = "JetBrainsMono Nerd Font";
       terminal.font_family = "JetBrainsMono Nerd Font";
