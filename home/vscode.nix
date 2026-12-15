@@ -16,7 +16,6 @@ in
         charliermarsh.ruff
         astral-sh.ty
         esbenp.prettier-vscode
-        github.github-vscode-theme
         github.vscode-github-actions
         livesplit.splitscript
         redhat.vscode-yaml
@@ -24,7 +23,6 @@ in
       ];
 
       userSettings = {
-        "workbench.colorTheme" = "GitHub Dark";
         "workbench.experimental.modernUI" = false;
 
         "editor.fontFamily" = "'JetBrainsMono Nerd Font', monospace";

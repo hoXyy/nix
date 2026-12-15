@@ -41,6 +41,11 @@
       url = "github:hoxyy/livesplit-one-gtk";
     };
 
+    catppuccin = {
+      url = "github:catppuccin/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -84,7 +89,10 @@
               useUserPackages = true;
               backupFileExtension = "hm-backup";
               extraSpecialArgs = { inherit inputs unstable; };
-              sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
+              sharedModules = [
+                inputs.plasma-manager.homeModules.plasma-manager
+                inputs.catppuccin.homeModules.catppuccin
+              ];
               users.hoxi = import ./home.nix;
             };
           }
@@ -106,7 +114,6 @@
         {
           axolotl = fromHome "axolotl";
           headset-battery-indicator = fromHome "headset-battery-indicator";
-          steamos-vapor-theme = fromHome "steamos-vapor-theme";
         };
     };
 }

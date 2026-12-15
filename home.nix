@@ -25,6 +25,7 @@ in
     ./home/zed.nix
     ./home/flatpak.nix
     ./home/plasma.nix
+    ./home/catppuccin.nix
   ];
 
   home.packages = with pkgs; [
@@ -32,7 +33,6 @@ in
     spotify
     nixfmt
     nil
-    (pkgs.callPackage ./pkgs/vapor-theme.nix { })
     (pkgs.callPackage ./pkgs/axolotl.nix { })
     headset-battery-indicator
     unstable.discord
