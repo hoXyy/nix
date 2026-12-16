@@ -1,7 +1,8 @@
 { pkgs, ... }:
 {
-  # Only things Plasma itself needs. To turn Plasma off, comment out this file in
-  # configuration.nix and home/plasma.nix in home.nix. What should stay without it
+  # Only things Plasma itself needs. To turn Plasma on or off, (un)comment this file in
+  # configuration.nix, home/plasma.nix in home.nix, and plasma-manager (twice) in
+  # flake.nix. What should stay without it
   # (Dolphin, KDE's file picker, ...) is in kde-apps.nix.
   services.desktopManager.plasma6.enable = true;
 
