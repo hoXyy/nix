@@ -14,6 +14,8 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./system/graphics.nix
+    ./system/umbriel.nix
+    ./system/greeter.nix
     ./system/time-language.nix
     ./system/network.nix
     ./system/swap.nix
@@ -52,18 +54,6 @@
 
   # Disable the X11 windowing system. I* think XWayland still stays with this on so it's fine.
   services.xserver.enable = false;
-
-  # Use Plasma Login Manager as the display manager.
-  services.displayManager.plasma-login-manager.enable = true;
-
-  # Login screen wallpaper.
-  environment.etc."plasmalogin.conf.d/50-wallpaper.conf".text = ''
-    [Greeter]
-    WallpaperPluginId=org.kde.image
-
-    [Greeter][Wallpaper][org.kde.image][General]
-    Image=file://${./home/wallpaper.png}
-  '';
 
   # User avatar (login screen, lock screen, kickoff, System Settings).
   systemd.tmpfiles.rules = [

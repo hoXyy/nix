@@ -25,6 +25,7 @@ in
     ./home/zed.nix
     ./home/flatpak.nix
     ./home/plasma.nix
+    ./home/umbriel.nix
     ./home/catppuccin.nix
   ];
 
