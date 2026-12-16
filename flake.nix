@@ -45,11 +45,6 @@
       url = "github:hoxyy/livesplit-one-gtk";
     };
 
-    catppuccin = {
-      url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     helium = {
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -95,7 +90,6 @@
               extraSpecialArgs = { inherit inputs unstable; };
               sharedModules = [
                 # inputs.plasma-manager.homeModules.plasma-manager
-                inputs.catppuccin.homeModules.catppuccin
               ];
               users.hoxi = import ./home.nix;
             };

@@ -99,11 +99,8 @@ in
         blur.radius = 3;
       };
 
-      # Catppuccin Mocha: mauve and surface0
-      colors.border = {
-        focused = "#CBA6F7FF";
-        unfocused = "#313244FF";
-      };
+      # Colors, written by Noctalia whenever the wallpaper changes
+      include.optional.files = [ "noctalia.toml" ];
 
       layout = {
         mode = "scrolling";
@@ -252,10 +249,26 @@ in
   programs.noctalia = {
     enable = true;
     settings = {
+      # Colors generated from the wallpaper, for the shell and the apps below.
       theme = {
         mode = "dark";
-        source = "builtin";
-        builtin = "Catppuccin";
+        source = "wallpaper";
+        wallpaper_scheme = "m3-content";
+        # Keeps red red and green green in terminals
+        terminal_colors = "standard";
+        # List them all with `noctalia theme --list-templates`
+        templates = {
+          builtin_ids = [
+            "umbriel"
+            "ghostty"
+            "kcolorscheme"
+            "gtk3"
+            "gtk4"
+          ];
+          community_ids = [
+            "zed"
+          ];
+        };
       };
       wallpaper = {
         enabled = true;
@@ -305,9 +318,9 @@ in
           workspace_group_capsule = false;
           capsule_radius = 0;
           font_scale = 1.45; # the numbers are tiny by default
-          focused_color = "#CDD6F4";
-          occupied_color = "#1E1E2E00";
-          empty_color = "#1E1E2E00";
+          focused_color = "primary";
+          occupied_color = "#00000000";
+          empty_color = "#00000000";
         };
         clock = {
           format = "{:%a %d %b %H:%M}";
@@ -316,7 +329,7 @@ in
         weather.show_condition = false;
         keyboard_layout.show_glyph = false;
         network.show_label = false;
-        battery.icon_color = "#A6E3A1";
+        battery.icon_color = "primary";
         edge = {
           type = "spacer";
           length = 10;
@@ -333,6 +346,8 @@ in
         avatar_path = "${./avatar.jpg}";
         # Plasma's password prompt only runs in Plasma.
         polkit_agent = true;
+        # Keep the login screen's colors and wallpaper the same as here
+        greeter_sync.auto_sync = true;
       };
     };
   };

@@ -1,4 +1,12 @@
-{ config, ... }: {
+{ config, pkgs, ... }: {
+  # Color scheme selected below
+  home.packages = [
+    (pkgs.catppuccin-kde.override {
+      flavour = [ "mocha" ];
+      accents = [ "mauve" ];
+    })
+  ];
+
   programs.plasma = {
     enable = true;
 
