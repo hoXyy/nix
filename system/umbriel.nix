@@ -2,7 +2,7 @@
 {
   imports = [ inputs.umbriel.nixosModules.default ];
 
-  # Adds an Umbriel session to the login screen, next to Plasma.
+  # Adds the Umbriel session to the login screen.
   # Settings and keybinds are in home/umbriel.nix.
   programs.umbriel.enable = true;
 

@@ -126,7 +126,7 @@ in
       keybinds = workspaceBinds // {
         # Apps and session
         "Mod" = noctalia "panel-toggle launcher";
-        "Mod+Return" = once "spawn konsole";
+        "Mod+Return" = once "spawn ghostty";
         "Mod+E" = once "spawn dolphin";
         "Mod+C" = once (noctalia "panel-toggle control-center");
         "Mod+Q" = once "window-close";
@@ -168,7 +168,8 @@ in
         "Mod+Period" = "window-consume-right";
 
         # Window size and state
-        "Mod+F" = once "window-toggle-fullscreen";
+        "Mod+F" = once "window-toggle-maximize"; # keeps the gaps and bar
+        "Mod+Shift+F" = once "window-toggle-fullscreen";
         "Mod+M" = once "window-toggle-maximize-to-edges";
         "Mod+T" = once "window-toggle-floating";
         "Mod+P" = once "window-toggle-pinned";
@@ -260,10 +261,10 @@ in
         enabled = true;
         default.path = "${./wallpaper.png}";
       };
-      # Location comes from the IP address, looked up through noctalia.dev.
+
       location.auto_locate = true;
       weather.enabled = true;
-      # Flat bar across the whole top edge. Right-click it for the control center.
+
       bar = {
         order = [ "default" ];
         default = {

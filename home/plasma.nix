@@ -35,7 +35,7 @@
                 "preferred://browser"
                 "preferred://filemanager"
                 "applications:discord.desktop"
-                "applications:org.kde.konsole.desktop"
+                "applications:com.mitchellh.ghostty.desktop"
                 "applications:code.desktop"
                 "applications:dev.zed.Zed.desktop"
                 "applications:com.obsproject.Studio.desktop"
@@ -72,21 +72,5 @@
         acceleration = 0.4;
       }
     ];
-  };
-
-  programs.konsole = {
-    enable = true;
-    defaultProfile = "Catppuccin";
-
-    profiles.Catppuccin = {
-      # Explicit, so a Konsole that inherited Steam's environment (SHELL=/bin/bash),
-      # e.g. opened from a "Browse local files" Dolphin, still starts zsh.
-      command = "/run/current-system/sw/bin/zsh";
-      colorScheme = "catppuccin-mocha";
-      font = {
-        name = "JetBrainsMono Nerd Font";
-        size = 11;
-      };
-    };
   };
 }

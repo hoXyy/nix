@@ -24,7 +24,8 @@ in
     ./home/vscode.nix
     ./home/zed.nix
     ./home/flatpak.nix
-    ./home/plasma.nix
+    #./home/plasma.nix
+    ./home/ghostty.nix
     ./home/umbriel.nix
     ./home/catppuccin.nix
   ];
