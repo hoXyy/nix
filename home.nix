@@ -24,8 +24,9 @@ in
     ./home/vscode.nix
     ./home/zed.nix
     ./home/flatpak.nix
-    ./home/plasma.nix
-    ./home/catppuccin.nix
+    #./home/plasma.nix
+    ./home/ghostty.nix
+    ./home/umbriel.nix
   ];
 
   home.packages = with pkgs; [

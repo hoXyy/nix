@@ -10,11 +10,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
+    # plasma-manager = {
+    #   url = "github:nix-community/plasma-manager";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    #   inputs.home-manager.follows = "home-manager";
+    # };
 
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
@@ -37,13 +37,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
+
     livesplit-one-gtk = {
       url = "github:hoxyy/livesplit-one-gtk";
-    };
-
-    catppuccin = {
-      url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     helium = {
@@ -90,8 +89,7 @@
               backupFileExtension = "hm-backup";
               extraSpecialArgs = { inherit inputs unstable; };
               sharedModules = [
-                inputs.plasma-manager.homeModules.plasma-manager
-                inputs.catppuccin.homeModules.catppuccin
+                # inputs.plasma-manager.homeModules.plasma-manager
               ];
               users.hoxi = import ./home.nix;
             };

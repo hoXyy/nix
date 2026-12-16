@@ -12,6 +12,8 @@
     ];
 
     userSettings = {
+      # Written by Noctalia, see `theme` in home/umbriel.nix
+      theme = "Noctalia Dark";
       buffer_font_family = "JetBrainsMono Nerd Font";
       ui_font_family = "JetBrainsMono Nerd Font";
       terminal.font_family = "JetBrainsMono Nerd Font";

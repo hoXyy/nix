@@ -1,6 +1,6 @@
 # hoxi's NixOS config
 
-Flake-based NixOS config (KDE Plasma + Home Manager).
+Flake-based NixOS config (Umbriel + Noctalia, Home Manager).
 
 ## Setting up on a fresh NixOS install
 

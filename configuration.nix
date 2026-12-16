@@ -14,6 +14,11 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./system/graphics.nix
+    ./system/umbriel.nix
+    ./system/greeter.nix
+    #./system/plasma.nix
+    ./system/kde-apps.nix
+    ./system/secrets.nix
     ./system/time-language.nix
     ./system/network.nix
     ./system/swap.nix
@@ -53,39 +58,12 @@
   # Disable the X11 windowing system. I* think XWayland still stays with this on so it's fine.
   services.xserver.enable = false;
 
-  # Use Plasma Login Manager as the display manager.
-  services.displayManager.plasma-login-manager.enable = true;
-
-  # Login screen wallpaper.
-  environment.etc."plasmalogin.conf.d/50-wallpaper.conf".text = ''
-    [Greeter]
-    WallpaperPluginId=org.kde.image
-
-    [Greeter][Wallpaper][org.kde.image][General]
-    Image=file://${./home/wallpaper.png}
-  '';
-
   # User avatar (login screen, lock screen, kickoff, System Settings).
   systemd.tmpfiles.rules = [
     "d /var/lib/AccountsService/icons 0755 root root -"
     "d /var/lib/AccountsService/users 0700 root root -"
     "C+ /var/lib/AccountsService/icons/hoxi 0644 root root - ${./home/avatar.jpg}"
     "f+ /var/lib/AccountsService/users/hoxi 0600 root root - [User]\\nIcon=/var/lib/AccountsService/icons/hoxi\\n"
-  ];
-
-  # Enable Plasma
-  services.desktopManager.plasma6 = {
-    enable = true;
-  };
-
-  # Remove some Plasma stuff I don't need
-  programs.kde-pim.enable = false;
-
-  environment.plasma6.excludePackages = with pkgs.kdePackages; [
-    discover
-    khelpcenter
-    krdp
-    kcalc
   ];
 
   nix = {
@@ -181,16 +159,16 @@
     shell = pkgs.zsh;
   };
 
-  # Set Konsole as default terminal
+  # Set Ghostty as default terminal
   xdg.terminal-exec = {
     enable = true;
     settings = {
       KDE = [
-        "org.kde.konsole.desktop"
+        "com.mitchellh.ghostty.desktop"
       ];
 
       default = [
-        "org.kde.konsole.desktop"
+        "com.mitchellh.ghostty.desktop"
       ];
     };
   };
@@ -241,7 +219,6 @@
     fzf
     bat
     config.services.pipewire.package.jack # pw-jack wrapper for JACK apps
-    kdePackages.plasma-thunderbolt # Thunderbolt panel for KDE settings
     pavucontrol
     avidemux
     imagemagick
