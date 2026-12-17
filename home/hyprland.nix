@@ -176,15 +176,6 @@ in
         # X11 apps and games see the real 4K resolution instead of an upscaled 3072x1728.
         xwayland.force_zero_scaling = true;
 
-        group.groupbar = {
-          height = 24;
-          font_size = 11;
-          gradients = true;
-          rounding = 0;
-          gradient_rounding = 0;
-          indicator_height = 0;
-        };
-
         misc = {
           disable_hyprland_logo = true;
           disable_splash_rendering = true;
@@ -255,9 +246,9 @@ in
             "Print" = noctalia "screenshot-region";
             "SHIFT + Print" = noctalia "screenshot-fullscreen";
 
-            "SUPER + Tab" = ''actions.overview("toggle all")'';
-            "SUPER + mouse_up" = ''actions.focus("left")'';
-            "SUPER + mouse_down" = ''actions.focus("right")'';
+            "SUPER + Tab" = ''function() hl.plugin.scrolloverview.overview("toggle all") end'';
+            "SUPER + mouse_up" = ''hl.dsp.focus({ direction = "left" })'';
+            "SUPER + mouse_down" = ''hl.dsp.focus({ direction = "right" })'';
 
             # Window size and state
             "SUPER + F" = "actions.full_width"; # keeps the gaps and bar
@@ -265,7 +256,6 @@ in
             "SUPER + M" = "actions.maximize(true)";
             "SUPER + T" = "hl.dsp.window.float()";
             "SUPER + P" = "hl.dsp.window.pin()";
-            "SUPER + G" = "actions.toggle_tabbed";
 
             # Scratchpad
             "SUPER + Space" = ''hl.dsp.workspace.toggle_special("scratchpad")'';
@@ -301,14 +291,14 @@ in
           "ALT + SHIFT + Tab" = noctalia "window-switcher hold reverse";
 
           # Focus
-          "SUPER + A" = ''actions.focus("left")'';
-          "SUPER + D" = ''actions.focus("right")'';
+          "SUPER + A" = ''hl.dsp.focus({ direction = "left" })'';
+          "SUPER + D" = ''hl.dsp.focus({ direction = "right" })'';
           "SUPER + W" = "actions.focus_or_workspace(-1)";
           "SUPER + S" = "actions.focus_or_workspace(1)";
-          "SUPER + Left" = ''actions.focus("left")'';
-          "SUPER + Right" = ''actions.focus("right")'';
-          "SUPER + Up" = ''actions.focus("up")'';
-          "SUPER + Down" = ''actions.focus("down")'';
+          "SUPER + Left" = ''hl.dsp.focus({ direction = "left" })'';
+          "SUPER + Right" = ''hl.dsp.focus({ direction = "right" })'';
+          "SUPER + Up" = ''hl.dsp.focus({ direction = "up" })'';
+          "SUPER + Down" = ''hl.dsp.focus({ direction = "down" })'';
 
           # Move windows
           "SUPER + SHIFT + A" = ''hl.dsp.layout("swapcol l")'';
@@ -397,8 +387,6 @@ in
         -- Games open on the primary screen
         hl.exec_cmd("${lib.getExe pkgs.xrandr} --output HDMI-A-1 --primary")
       end)
-
-      actions.hot_corner()
 
       -- Colors, written by Noctalia whenever the wallpaper changes
       pcall(function() require("noctalia").apply_theme() end)

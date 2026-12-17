@@ -54,17 +54,6 @@ function M.move_to_workspace(n)
     end
 end
 
-function M.focus(direction)
-    return function()
-        local window = hl.get_active_window()
-        if window and window.floating then
-            hl.dispatch(hl.dsp.focus({ direction = direction }))
-        else
-            hl.dispatch(hl.dsp.layout("focus " .. direction:sub(1, 1)))
-        end
-    end
-end
-
 -- Through the windows in a column first, then to the next workspace.
 function M.focus_or_workspace(step)
     return function()
@@ -111,34 +100,6 @@ function M.stack(side)
         end
         hl.dispatch(hl.dsp.layout("consume_or_expel " .. side))
     end
-end
-
--- Show the whole column as tabs, or stack it again.
-function M.toggle_tabbed()
-    local window = hl.get_active_window()
-    if not window then
-        return
-    end
-
-    if window.group then
-        local members = window.group.members
-        for i = 2, window.group.size do
-            hl.dispatch(hl.dsp.focus({ window = members[i] }))
-            hl.dispatch(hl.dsp.window.move({ out_of_group = true }))
-            hl.dispatch(hl.dsp.layout("consume_or_expel prev"))
-        end
-        hl.dispatch(hl.dsp.focus({ window = members[1] }))
-        hl.dispatch(hl.dsp.group.toggle())
-    else
-        local column = window.layout and window.layout.column
-        hl.dispatch(hl.dsp.group.toggle())
-        for _, other in ipairs(column and column.windows or {}) do
-            if other.address ~= window.address then
-                window.group:add(other)
-            end
-        end
-    end
-    hl.dispatch(hl.dsp.focus({ window = window }))
 end
 
 -- Maximize, with or without the gaps and border. The rule below applies to maximized
@@ -188,36 +149,6 @@ function M.toggle_shortcut_grabbing()
     hl.config({
         binds = { disable_keybind_grabbing = not hl.get_config("binds.disable_keybind_grabbing") },
     })
-end
-
-function M.overview(action)
-    return function()
-        if hl.plugin.scrolloverview then
-            -- Runs right away from a keybind, but returns an action to run anywhere else
-            local run = hl.plugin.scrolloverview.overview(action)
-            if run then
-                hl.dispatch(run)
-            end
-        end
-    end
-end
-
--- Open the overview after the pointer rests in the top left corner for half a second.
-function M.hot_corner()
-    local waited = 0
-    hl.timer(function()
-        local pos, monitor = hl.get_cursor_pos(), hl.get_monitor_at_cursor()
-        local in_corner = pos and monitor and pos.x - monitor.x < 2 and pos.y - monitor.y < 2
-        if not in_corner then
-            waited = 0
-            return
-        end
-        waited = waited + 1
-        local ws = monitor.active_workspace
-        if waited == 3 and not (ws and ws.has_fullscreen) then
-            M.overview("open all")()
-        end
-    end, { timeout = 250, type = "repeat" })
 end
 
 return M
