@@ -153,6 +153,23 @@ function M.maximize(to_edges)
     end
 end
 
+-- Stretch the column to the full width, or back to what it was. Hyprland's own maximize
+-- hides the other windows, so they'd fade in when scrolling to them.
+local old_widths = {}
+
+function M.full_width()
+    local window = hl.get_active_window()
+    local column = window and not window.floating and window.layout and window.layout.column
+    if not column or window.fullscreen ~= 0 then
+        M.maximize(false)()
+    elseif column.width < 0.99 then
+        old_widths[window.address] = column.width
+        hl.dispatch(hl.dsp.layout("colresize 1"))
+    else
+        hl.dispatch(hl.dsp.layout("colresize " .. (old_widths[window.address] or 0.5)))
+    end
+end
+
 function M.restore_from_scratchpad()
     local window = hl.get_active_window()
     if window and window.workspace and window.workspace.special then

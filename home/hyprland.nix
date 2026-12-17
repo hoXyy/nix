@@ -260,7 +260,7 @@ in
             "SUPER + mouse_down" = ''actions.focus("right")'';
 
             # Window size and state
-            "SUPER + F" = "actions.maximize(false)"; # keeps the gaps and bar
+            "SUPER + F" = "actions.full_width"; # keeps the gaps and bar
             "SUPER + SHIFT + F" = ''hl.dsp.window.fullscreen({ mode = "fullscreen" })'';
             "SUPER + M" = "actions.maximize(true)";
             "SUPER + T" = "hl.dsp.window.float()";
