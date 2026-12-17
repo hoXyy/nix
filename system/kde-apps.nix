@@ -41,11 +41,15 @@
     pkgs.runCommand "plasma-applications.menu" { }
       "cp ${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu $out";
 
-  # Dolphin's "Open Terminal Here"
+  # Dolphin's "Open Terminal Here", and the font in KDE apps
   environment.etc."xdg/kdeglobals".text = ''
     [General]
     TerminalApplication=ghostty
     TerminalService=com.mitchellh.ghostty.desktop
+    font=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+    menuFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+    toolBarFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+    smallestReadableFont=Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
   '';
 
   # KDE's file picker in Umbriel; the rest stays as Umbriel sets it up.
@@ -74,9 +78,10 @@
   programs.gnupg.agent.pinentryPackage = pkgs.pinentry-qt;
   programs.ssh.askPassword = "${pkgs.kdePackages.ksshaskpass.out}/bin/ksshaskpass";
 
-  # Same default fonts as Plasma
+  # Default fonts. Noto covers scripts Adwaita Sans lacks
   fonts = {
     packages = with pkgs; [
+      adwaita-fonts
       noto-fonts
       hack-font
     ];
@@ -85,7 +90,10 @@
         "Hack"
         "Noto Sans Mono"
       ];
-      sansSerif = lib.mkDefault [ "Noto Sans" ];
+      sansSerif = [
+        "Adwaita Sans"
+        "Noto Sans"
+      ];
       serif = lib.mkDefault [ "Noto Serif" ];
     };
   };

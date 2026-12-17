@@ -179,8 +179,8 @@
   nixpkgs.config.microsoftVisualStudioLicenseAccepted = true;
   programs.msvc-wine.enable = true;
 
-  # Enable Breeze cursors as the fallback
-  xdg.icons.fallbackCursorThemes = [ "breeze_cursors" ];
+  # Enable Adwaita cursors as the fallback
+  xdg.icons.fallbackCursorThemes = [ "Adwaita" ];
 
   # Enable Laminix for better KDE performance
   environment.laminix = {

@@ -81,7 +81,7 @@ in
           layout = "pl";
           numlock_toggle = true;
         };
-        cursor.theme = "breeze_cursors";
+        cursor.theme = "Adwaita";
         # Same as in home/plasma.nix
         device = [
           {
