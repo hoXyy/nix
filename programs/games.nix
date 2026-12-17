@@ -77,5 +77,6 @@ in
     mangojuice # GUI for MangoHud's config
     chatterino7
     dlss-swapper
+    unstable.scopebuddy
   ];
 }
