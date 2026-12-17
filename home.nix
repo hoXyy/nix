@@ -29,6 +29,7 @@ in
     #./home/plasma.nix
     ./home/ghostty.nix
     ./home/umbriel.nix
+    ./home/hyprland.nix
   ];
 
   home.packages = with pkgs; [

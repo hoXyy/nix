@@ -15,6 +15,7 @@
     ./hardware-configuration.nix
     ./system/graphics.nix
     ./system/umbriel.nix
+    ./system/hyprland.nix
     ./system/greeter.nix
     #./system/plasma.nix
     ./system/kde-apps.nix

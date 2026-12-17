@@ -266,6 +266,7 @@ in
         templates = {
           builtin_ids = [
             "umbriel"
+            "hyprland"
             "ghostty"
             "kcolorscheme"
             "gtk3"
@@ -319,7 +320,7 @@ in
         taskbar = {
           group_by_workspace = true;
           group_single_icon_per_app = false;
-          label_source = "id";
+          label_source = "name"; # Hyprland numbers the laptop's workspaces 11-19, but names them 1-9
           workspace_label_placement = "inside";
           workspace_group_capsule = false;
           capsule_radius = 0;
