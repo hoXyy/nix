@@ -34,9 +34,9 @@
         accel_speed = 0.4;
       };
       cursor = {
-        theme = "breeze_cursors";
+        theme = "Adwaita";
         size = 24;
-        path = "${pkgs.kdePackages.breeze}/share/icons";
+        path = "${pkgs.adwaita-icon-theme}/share/icons";
       };
     };
   };
