@@ -110,6 +110,12 @@ in
           0.667
         ];
         scrolling.default_extent_fraction = 0.5;
+        struts = {
+          left = 8;
+          right = 8;
+          top = 8;
+          bottom = 8;
+        };
       };
 
       # Ignored while the focused window on that monitor is fullscreen.
@@ -290,7 +296,7 @@ in
           shadow = false;
           background_opacity = 0.85;
           widget_spacing = 14;
-          scale = 1.2;
+          scale = 1.1;
           font_family = "JetBrainsMono Nerd Font";
           color = "on_surface";
           start = [ "taskbar" ];
