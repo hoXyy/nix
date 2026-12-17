@@ -1,10 +1,9 @@
 {
-  # Adds the Hyprland session to the login screen, next to Umbriel.
-  # Settings and keybinds are in home/hyprland.nix. To remove it, drop this file from
-  # configuration.nix and home/hyprland.nix from home.nix.
+  # Adds the Hyprland session to the login screen.
+  # Settings and keybinds are in home/hyprland.nix.
   programs.hyprland.enable = true;
 
-  # Same as for Umbriel: KDE's file picker, secrets in oo7
+  # KDE's file picker and secrets in oo7; the rest stays as Hyprland sets it up
   xdg.portal.config.hyprland = {
     default = [
       "hyprland"

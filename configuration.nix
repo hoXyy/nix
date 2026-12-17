@@ -14,7 +14,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./system/graphics.nix
-    ./system/umbriel.nix
+    ./system/noctalia.nix
     ./system/hyprland.nix
     ./system/greeter.nix
     #./system/plasma.nix

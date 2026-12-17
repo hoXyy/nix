@@ -24,14 +24,14 @@ let
         i = toString n;
       in
       {
-        "SUPER + ${i}" = "umbriel.workspace(${i})";
-        "SUPER + SHIFT + ${i}" = "umbriel.move_to_workspace(${i})";
+        "SUPER + ${i}" = "actions.workspace(${i})";
+        "SUPER + SHIFT + ${i}" = "actions.move_to_workspace(${i})";
       }
     ) (lib.range 1 9)
   );
 in
 {
-  # The same setup as home/umbriel.nix, for Hyprland. Noctalia is set up there for both.
+  # Noctalia (bar, launcher, colors, ...) is in home/noctalia.nix.
   # All options: https://wiki.hypr.land/configuring/
   wayland.windowManager.hyprland = {
     enable = true;
@@ -55,15 +55,16 @@ in
       ];
     };
 
-    extraLuaFiles.umbriel = {
+    extraLuaFiles.actions = {
       content = ./hyprland.lua;
       autoLoad = false;
     };
 
     settings = {
-      umbriel._var = lua ''require("umbriel")'';
+      actions._var = lua ''require("actions")'';
 
-      # Same as in home/umbriel.nix
+      # Plasma sets these up itself; without them KDE apps lose their theme
+      # and Dolphin can't find apps for "Open with".
       env = [
         {
           _args = [
@@ -254,22 +255,22 @@ in
             "Print" = noctalia "screenshot-region";
             "SHIFT + Print" = noctalia "screenshot-fullscreen";
 
-            "SUPER + Tab" = ''umbriel.overview("toggle all")'';
-            "SUPER + mouse_up" = ''umbriel.focus("left")'';
-            "SUPER + mouse_down" = ''umbriel.focus("right")'';
+            "SUPER + Tab" = ''actions.overview("toggle all")'';
+            "SUPER + mouse_up" = ''actions.focus("left")'';
+            "SUPER + mouse_down" = ''actions.focus("right")'';
 
             # Window size and state
-            "SUPER + F" = "umbriel.maximize(false)"; # keeps the gaps and bar
+            "SUPER + F" = "actions.maximize(false)"; # keeps the gaps and bar
             "SUPER + SHIFT + F" = ''hl.dsp.window.fullscreen({ mode = "fullscreen" })'';
-            "SUPER + M" = "umbriel.maximize(true)";
+            "SUPER + M" = "actions.maximize(true)";
             "SUPER + T" = "hl.dsp.window.float()";
             "SUPER + P" = "hl.dsp.window.pin()";
-            "SUPER + G" = "umbriel.toggle_tabbed";
+            "SUPER + G" = "actions.toggle_tabbed";
 
             # Scratchpad
             "SUPER + Space" = ''hl.dsp.workspace.toggle_special("scratchpad")'';
-            "SUPER + SHIFT + Space" = "umbriel.move_to_scratchpad";
-            "SUPER + CTRL + Space" = "umbriel.restore_from_scratchpad";
+            "SUPER + SHIFT + Space" = "actions.move_to_scratchpad";
+            "SUPER + CTRL + Space" = "actions.restore_from_scratchpad";
           }
         )
         # On release, and only if nothing else was pressed
@@ -277,8 +278,19 @@ in
           "Super_L" = noctalia "panel-toggle launcher";
         }
         ++ bind { dont_inhibit = true; } {
-          "SUPER + SHIFT + Escape" = "umbriel.toggle_shortcut_grabbing";
+          "SUPER + SHIFT + Escape" = "actions.toggle_shortcut_grabbing";
         }
+        # Mutes the mic in Discord and still deletes. Needs a "Toggle Mute" keybind in Discord,
+        # set to any key but Delete. `hyprctl globalshortcuts` lists what apps registered.
+        ++
+          bind
+            {
+              non_consuming = true;
+              dont_inhibit = true;
+            }
+            {
+              "Delete" = ''hl.dsp.global("discord:discord-toggle-mute")'';
+            }
         ++ bind { mouse = true; } {
           "SUPER + mouse:272" = "hl.dsp.window.drag()";
           "SUPER + mouse:273" = "hl.dsp.window.resize()";
@@ -289,26 +301,26 @@ in
           "ALT + SHIFT + Tab" = noctalia "window-switcher hold reverse";
 
           # Focus
-          "SUPER + A" = ''umbriel.focus("left")'';
-          "SUPER + D" = ''umbriel.focus("right")'';
-          "SUPER + W" = "umbriel.focus_or_workspace(-1)";
-          "SUPER + S" = "umbriel.focus_or_workspace(1)";
-          "SUPER + Left" = ''umbriel.focus("left")'';
-          "SUPER + Right" = ''umbriel.focus("right")'';
-          "SUPER + Up" = ''umbriel.focus("up")'';
-          "SUPER + Down" = ''umbriel.focus("down")'';
+          "SUPER + A" = ''actions.focus("left")'';
+          "SUPER + D" = ''actions.focus("right")'';
+          "SUPER + W" = "actions.focus_or_workspace(-1)";
+          "SUPER + S" = "actions.focus_or_workspace(1)";
+          "SUPER + Left" = ''actions.focus("left")'';
+          "SUPER + Right" = ''actions.focus("right")'';
+          "SUPER + Up" = ''actions.focus("up")'';
+          "SUPER + Down" = ''actions.focus("down")'';
 
           # Move windows
           "SUPER + SHIFT + A" = ''hl.dsp.layout("swapcol l")'';
           "SUPER + SHIFT + D" = ''hl.dsp.layout("swapcol r")'';
-          "SUPER + SHIFT + W" = "umbriel.move_or_workspace(-1)";
-          "SUPER + SHIFT + S" = "umbriel.move_or_workspace(1)";
+          "SUPER + SHIFT + W" = "actions.move_or_workspace(-1)";
+          "SUPER + SHIFT + S" = "actions.move_or_workspace(1)";
           "SUPER + SHIFT + Left" = ''hl.dsp.layout("swapcol l")'';
           "SUPER + SHIFT + Right" = ''hl.dsp.layout("swapcol r")'';
-          "SUPER + SHIFT + Up" = "umbriel.move(-1)";
-          "SUPER + SHIFT + Down" = "umbriel.move(1)";
-          "SUPER + comma" = ''umbriel.stack("prev")'';
-          "SUPER + period" = ''umbriel.stack("next")'';
+          "SUPER + SHIFT + Up" = "actions.move(-1)";
+          "SUPER + SHIFT + Down" = "actions.move(1)";
+          "SUPER + comma" = ''actions.stack("prev")'';
+          "SUPER + period" = ''actions.stack("next")'';
 
           "SUPER + R" = ''hl.dsp.layout("colresize +conf")'';
           "SUPER + minus" = ''hl.dsp.layout("colresize -0.02")'';
@@ -386,7 +398,7 @@ in
         hl.exec_cmd("${lib.getExe pkgs.xrandr} --output HDMI-A-1 --primary")
       end)
 
-      umbriel.hot_corner()
+      actions.hot_corner()
 
       -- Colors, written by Noctalia whenever the wallpaper changes
       pcall(function() require("noctalia").apply_theme() end)

@@ -1,4 +1,4 @@
--- Umbriel actions Hyprland doesn't have, used by the keybinds in hyprland.nix
+-- Actions Hyprland doesn't have, used by the keybinds in hyprland.nix
 
 local M = {}
 
