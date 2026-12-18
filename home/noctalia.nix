@@ -62,6 +62,7 @@
             "network"
             "volume"
             "battery"
+            "session"
             "edge"
           ];
         };
