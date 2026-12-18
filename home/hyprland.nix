@@ -92,7 +92,6 @@ in
           mode = "3840x2160@120";
           position = "0x0";
           scale = 1.25;
-          vrr = 2; # fullscreen only
         }
         {
           output = "eDP-1";
@@ -176,7 +175,10 @@ in
         # X11 apps and games see the real 4K resolution instead of an upscaled 3072x1728.
         xwayland.force_zero_scaling = true;
 
+        render.cm_auto_hdr = 0; # no auto HDR
+
         misc = {
+          vrr = 2; # on fullscreen only
           disable_hyprland_logo = true;
           disable_splash_rendering = true;
           focus_on_activate = true;
