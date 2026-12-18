@@ -1,6 +1,6 @@
 # hoxi's NixOS config
 
-Flake-based NixOS config (Umbriel + Noctalia, Home Manager).
+Flake-based NixOS config (Hyprland + Noctalia, Home Manager).
 
 ## Setting up on a fresh NixOS install
 

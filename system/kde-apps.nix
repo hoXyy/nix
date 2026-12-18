@@ -52,17 +52,8 @@
     smallestReadableFont=Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
   '';
 
-  # KDE's file picker in Umbriel; the rest stays as Umbriel sets it up.
-  xdg.portal = {
-    extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
-    config.umbriel = {
-      default = [
-        "umbriel"
-        "gtk"
-      ];
-      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
-    };
-  };
+  # KDE's file picker, turned on in system/hyprland.nix
+  xdg.portal.extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
 
   # Drives and USB sticks in Dolphin
   services.udisks2.enable = true;

@@ -14,7 +14,7 @@
 
       appearance = {
         # Colors and wallpaper are copied over by Noctalia whenever they change
-        # (`greeter_sync` in home/umbriel.nix). Setting them here would override that.
+        # (`greeter_sync` in home/noctalia.nix). Setting them here would override that.
         scheme = "Synced";
         theme_mode = "dark";
         corner_radius_scale = 0.0;
@@ -22,7 +22,7 @@
         scheme_selector_position = "hidden";
       };
 
-      # Same as in home/umbriel.nix
+      # Same as in home/hyprland.nix
       output = {
         layout = "HDMI-A-1:0,0; eDP-1:3072,528";
         scales = "HDMI-A-1:1.25; eDP-1:1";

@@ -28,7 +28,8 @@ in
     ./home/flatpak.nix
     #./home/plasma.nix
     ./home/ghostty.nix
-    ./home/umbriel.nix
+    ./home/noctalia.nix
+    ./home/hyprland.nix
   ];
 
   home.packages = with pkgs; [
