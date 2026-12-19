@@ -1,12 +1,9 @@
-{ lib, pkgs, ... }:
-let
-  # Discord's "Toggle Mute" keybind, as Discord registers it through the global shortcuts
-  # portal. If the Delete bind below does nothing, check the names with
-  #   qdbus org.kde.kglobalaccel /kglobalaccel org.kde.KGlobalAccel.allComponents
-  #   qdbus org.kde.kglobalaccel /component/discord org.kde.kglobalaccel.Component.shortcutNames
-  discordComponent = "discord";
-  discordShortcut = "discord-toggle-mute";
-in
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   # Only things Plasma itself needs. To turn Plasma on or off, (un)comment this file in
   # configuration.nix, home/plasma.nix in home.nix, and plasma-manager (twice) in
@@ -66,23 +63,25 @@ in
   };
 
   # Delete mutes the mic in Discord and still deletes. Plasma's shortcuts always swallow
-  # the key, so triggerhappy watches the keyboard instead (without grabbing it) and
-  # presses Discord's shortcut over D-Bus. Leave that shortcut without a key in
-  # System Settings > Shortcuts, or set one that's never pressed.
+  # the key, so triggerhappy watches the keyboard instead (without grabbing it) and has
+  # ydotool tap F19, which is Discord's "Toggle Mute" shortcut (set in home/plasma.nix).
+  # KWin takes the F19 as that shortcut, so no app sees it.
+  # Not KDE's D-Bus `invokeShortcut`: it only sends the press, and Discord waits for the release.
+  # F19 because the default keymap turns F13-F18 and F20-F24 into other keys.
   services.triggerhappy = {
     enable = true;
-    user = "hoxi"; # to reach my session's D-Bus
+    user = "hoxi"; # in the ydotool group, see below
     bindings = [
       {
         keys = [ "DELETE" ];
         event = "press";
-        cmd = lib.concatStringsSep " " [
-          "env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus"
-          "${pkgs.systemd}/bin/busctl --user call org.kde.kglobalaccel"
-          "/component/${discordComponent} org.kde.kglobalaccel.Component"
-          "invokeShortcut s ${discordShortcut}"
-        ];
+        # 189 is KEY_F19: press, release
+        cmd = "env YDOTOOL_SOCKET=${config.environment.variables.YDOTOOL_SOCKET} ${lib.getExe pkgs.ydotool} key 189:1 189:0";
       }
     ];
   };
+
+  # Fakes key presses for the bind above. Anything in the ydotool group can do that.
+  programs.ydotool.enable = true;
+  users.users.hoxi.extraGroups = [ config.programs.ydotool.group ];
 }

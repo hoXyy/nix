@@ -7,10 +7,17 @@
     };
     gtk3.extraCss = "/* Colors come from the Breeze-Dark theme */";
     gtk4.extraCss = "/* Colors come from the Breeze-Dark theme */";
+    # Plasma rewrites ~/.gtkrc-2.0 when its look changes, which blocks Home Manager from
+    # switching. The gtkconfig module doing it is turned off below; this is in case it runs anyway.
+    gtk2.force = true;
   };
 
   programs.plasma = {
     enable = true;
+
+    # Home Manager sets the GTK theme, cursor and fonts (above and in home.nix),
+    # so Plasma shouldn't write its own copies of those files
+    configFile.kded5rc.Module-gtkconfig.autoload = false;
 
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
 
@@ -72,6 +79,10 @@
       cornerBarrier = false;
       effects.shakeCursor.enable = false;
     };
+
+    # Discord's "Toggle Mute" (registered through the global shortcuts portal) on F19,
+    # which Delete presses through ydotool (system/plasma.nix)
+    shortcuts.discord.discord-toggle-mute = "F19";
 
     # Let XWayland apps (e.g. OBS in X11 mode) see keys for global hotkeys
     configFile.kwinrc.Xwayland.XwaylandEavesdrops = "All";
