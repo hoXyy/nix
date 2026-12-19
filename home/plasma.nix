@@ -1,23 +1,8 @@
-{ config, pkgs, ... }: {
-  # GTK apps in Breeze Dark too. Owning gtk.css also replaces the one Noctalia wrote.
-  gtk = {
-    theme = {
-      package = pkgs.kdePackages.breeze-gtk;
-      name = "Breeze-Dark";
-    };
-    gtk3.extraCss = "/* Colors come from the Breeze-Dark theme */";
-    gtk4.extraCss = "/* Colors come from the Breeze-Dark theme */";
-    # Plasma rewrites ~/.gtkrc-2.0 when its look changes, which blocks Home Manager from
-    # switching. The gtkconfig module doing it is turned off below; this is in case it runs anyway.
-    gtk2.force = true;
-  };
-
+{ config, ... }: {
+  # GTK apps get their theme, cursor and fonts from Plasma itself, which syncs them over.
+  # (home/gtk.nix is for Hyprland only; with it, both would write the same files.)
   programs.plasma = {
     enable = true;
-
-    # Home Manager sets the GTK theme, cursor and fonts (above and in home.nix),
-    # so Plasma shouldn't write its own copies of those files
-    configFile.kded5rc.Module-gtkconfig.autoload = false;
 
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
 
@@ -26,7 +11,6 @@
     workspace = {
       lookAndFeel = "org.kde.breezedark.desktop";
       colorScheme = "BreezeDark";
-      # Same cursor as home.pointerCursor in home.nix
       cursor = {
         theme = "breeze_cursors";
         size = 24;
