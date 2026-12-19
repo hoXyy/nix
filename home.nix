@@ -81,8 +81,8 @@ in
   # Cursor for GTK apps and everything that reads the default theme
   home.pointerCursor = {
     enable = true;
-    package = pkgs.adwaita-icon-theme;
-    name = "Adwaita";
+    package = pkgs.kdePackages.breeze;
+    name = "breeze_cursors";
     size = 24;
     gtk.enable = true;
     dotIcons.enable = false;

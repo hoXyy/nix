@@ -21,7 +21,7 @@
       colorScheme = "BreezeDark";
       # Same cursor as home.pointerCursor in home.nix
       cursor = {
-        theme = "Adwaita";
+        theme = "breeze_cursors";
         size = 24;
       };
       wallpaper = "${./wallpaper.png}";
