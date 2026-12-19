@@ -9,8 +9,6 @@
 
 let
   headset-battery-indicator = pkgs.callPackage ./pkgs/headset-battery-indicator.nix { };
-
-  buttonLayout = "appmenu:close";
 in
 {
   programs.home-manager.enable = true;
@@ -26,10 +24,12 @@ in
     ./home/vscode.nix
     ./home/zed.nix
     ./home/flatpak.nix
-    #./home/plasma.nix
+    ./home/plasma.nix
     ./home/ghostty.nix
-    ./home/noctalia.nix
-    ./home/hyprland.nix
+    # Hyprland + Noctalia, see configuration.nix
+    #./home/noctalia.nix
+    #./home/hyprland.nix
+    #./home/gtk.nix
   ];
 
   home.packages = with pkgs; [
@@ -76,39 +76,6 @@ in
     Icon=1password
     X-GNOME-Autostart-enabled=true
   '';
-
-  # Cursor for GTK apps and everything that reads the default theme
-  home.pointerCursor = {
-    enable = true;
-    package = pkgs.adwaita-icon-theme;
-    name = "Adwaita";
-    size = 24;
-    gtk.enable = true;
-    dotIcons.enable = false;
-  };
-
-  # GTK settings
-  gtk = {
-    enable = true;
-    font = {
-      name = "Adwaita Sans";
-      size = 10;
-    };
-    iconTheme = {
-      package = pkgs.kdePackages.breeze-icons;
-      name = "breeze-dark";
-    };
-    gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme = true;
-      gtk-decoration-layout = buttonLayout;
-    };
-    gtk4.extraConfig = {
-      gtk-application-prefer-dark-theme = true;
-      gtk-decoration-layout = buttonLayout;
-    };
-  };
-
-  dconf.settings."org/gnome/desktop/wm/preferences".button-layout = buttonLayout;
 
   home.stateVersion = "26.05";
 }

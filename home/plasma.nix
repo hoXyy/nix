@@ -1,12 +1,6 @@
-{ config, pkgs, ... }: {
-  # Color scheme selected below
-  home.packages = [
-    (pkgs.catppuccin-kde.override {
-      flavour = [ "mocha" ];
-      accents = [ "mauve" ];
-    })
-  ];
-
+{ config, ... }: {
+  # GTK apps get their theme, cursor and fonts from Plasma itself, which syncs them over.
+  # (home/gtk.nix is for Hyprland only; with it, both would write the same files.)
   programs.plasma = {
     enable = true;
 
@@ -15,10 +9,12 @@
     kscreenlocker.appearance.wallpaper = config.programs.plasma.workspace.wallpaper;
 
     workspace = {
-      # Breeze Dark for window decorations, cursors and Plasma style; Catppuccin colors on top
       lookAndFeel = "org.kde.breezedark.desktop";
-      colorScheme = "CatppuccinMochaMauve";
-      cursor.theme = "breeze_cursors";
+      colorScheme = "BreezeDark";
+      cursor = {
+        theme = "breeze_cursors";
+        size = 24;
+      };
       wallpaper = "${./wallpaper.png}";
     };
 
@@ -68,8 +64,19 @@
       effects.shakeCursor.enable = false;
     };
 
+    # Discord's "Toggle Mute" (registered through the global shortcuts portal) on F19,
+    # which Delete presses through ydotool (system/plasma.nix)
+    shortcuts.discord.discord-toggle-mute = "F19";
+
     # Let XWayland apps (e.g. OBS in X11 mode) see keys for global hotkeys
     configFile.kwinrc.Xwayland.XwaylandEavesdrops = "All";
+
+    # Secrets are kept by oo7 (system/secrets.nix). Turn KWallet off so it doesn't
+    # take over the Secret Service API from it.
+    configFile.kwalletrc = {
+      Wallet.Enabled = false;
+      "org.freedesktop.secrets".apiEnabled = false;
+    };
 
     input.mice = [
       {
