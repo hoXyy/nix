@@ -8,6 +8,7 @@ let
   marketplace =
     (pkgs.nix-vscode-extensions.forVSCodeVersion unstable.vscode-fhs.version).vscode-marketplace;
 
+  # Hyprland + Noctalia only (see the commented-out lines below).
   # Noctalia rewrites the theme when the wallpaper changes, but extensions installed by Nix
   # are read-only. So the theme file in this one is a link to where Noctalia writes it.
   themeFile = "${config.xdg.dataHome}/noctalia-vscode/theme.json";
@@ -37,11 +38,13 @@ in
         livesplit.splitscript
         redhat.vscode-yaml
         tamasfe.even-better-toml
-        noctaliaTheme
+        github.github-vscode-theme
+        # noctaliaTheme
       ];
 
       userSettings = {
-        "workbench.colorTheme" = "NoctaliaTheme";
+        "workbench.colorTheme" = "GitHub Dark";
+        # "workbench.colorTheme" = "NoctaliaTheme";
         "workbench.experimental.modernUI" = false;
 
         "editor.fontFamily" = "'JetBrainsMono Nerd Font', monospace";
@@ -59,8 +62,8 @@ in
     };
   };
 
-  programs.noctalia.settings.theme.templates.user.vscode = {
-    input_path = "${themeTemplate}";
-    output_path = themeFile;
-  };
+  # programs.noctalia.settings.theme.templates.user.vscode = {
+  #   input_path = "${themeTemplate}";
+  #   output_path = themeFile;
+  # };
 }

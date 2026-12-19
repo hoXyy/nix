@@ -26,10 +26,11 @@ in
     ./home/vscode.nix
     ./home/zed.nix
     ./home/flatpak.nix
-    #./home/plasma.nix
+    ./home/plasma.nix
     ./home/ghostty.nix
-    ./home/noctalia.nix
-    ./home/hyprland.nix
+    # Hyprland + Noctalia, see configuration.nix
+    #./home/noctalia.nix
+    #./home/hyprland.nix
   ];
 
   home.packages = with pkgs; [

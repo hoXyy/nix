@@ -1,11 +1,13 @@
 { config, pkgs, ... }: {
-  # Color scheme selected below
-  home.packages = [
-    (pkgs.catppuccin-kde.override {
-      flavour = [ "mocha" ];
-      accents = [ "mauve" ];
-    })
-  ];
+  # GTK apps in Breeze Dark too. Owning gtk.css also replaces the one Noctalia wrote.
+  gtk = {
+    theme = {
+      package = pkgs.kdePackages.breeze-gtk;
+      name = "Breeze-Dark";
+    };
+    gtk3.extraCss = "/* Colors come from the Breeze-Dark theme */";
+    gtk4.extraCss = "/* Colors come from the Breeze-Dark theme */";
+  };
 
   programs.plasma = {
     enable = true;
@@ -15,10 +17,13 @@
     kscreenlocker.appearance.wallpaper = config.programs.plasma.workspace.wallpaper;
 
     workspace = {
-      # Breeze Dark for window decorations, cursors and Plasma style; Catppuccin colors on top
       lookAndFeel = "org.kde.breezedark.desktop";
-      colorScheme = "CatppuccinMochaMauve";
-      cursor.theme = "breeze_cursors";
+      colorScheme = "BreezeDark";
+      # Same cursor as home.pointerCursor in home.nix
+      cursor = {
+        theme = "Adwaita";
+        size = 24;
+      };
       wallpaper = "${./wallpaper.png}";
     };
 
@@ -70,6 +75,13 @@
 
     # Let XWayland apps (e.g. OBS in X11 mode) see keys for global hotkeys
     configFile.kwinrc.Xwayland.XwaylandEavesdrops = "All";
+
+    # Secrets are kept by oo7 (system/secrets.nix). Turn KWallet off so it doesn't
+    # take over the Secret Service API from it.
+    configFile.kwalletrc = {
+      Wallet.Enabled = false;
+      "org.freedesktop.secrets".apiEnabled = false;
+    };
 
     input.mice = [
       {

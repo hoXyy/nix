@@ -52,13 +52,13 @@
     smallestReadableFont=Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
   '';
 
-  # KDE's file picker, turned on in system/hyprland.nix
+  # KDE's file picker. Plasma picks it itself; under Hyprland, system/hyprland.nix does
   xdg.portal.extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
 
   # Drives and USB sticks in Dolphin
   services.udisks2.enable = true;
 
-  # Battery and power profiles, used by Noctalia
+  # Battery and power profiles, used by Plasma (and Noctalia)
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 

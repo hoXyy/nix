@@ -14,10 +14,12 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./system/graphics.nix
-    ./system/noctalia.nix
-    ./system/hyprland.nix
-    ./system/greeter.nix
-    #./system/plasma.nix
+    # Hyprland + Noctalia. To switch back: uncomment these three and comment out plasma.nix,
+    # do the same in home.nix, and in flake.nix swap the noctalia inputs for plasma-manager.
+    #./system/noctalia.nix
+    #./system/hyprland.nix
+    #./system/greeter.nix
+    ./system/plasma.nix
     ./system/kde-apps.nix
     ./system/secrets.nix
     ./system/time-language.nix
