@@ -24,12 +24,13 @@ in
     ./home/vscode.nix
     ./home/zed.nix
     ./home/flatpak.nix
-    ./home/plasma.nix
     ./home/ghostty.nix
-    # Hyprland + Noctalia, see configuration.nix
-    #./home/noctalia.nix
-    #./home/hyprland.nix
-    #./home/gtk.nix
+    # niri + Noctalia, see configuration.nix
+    ./home/noctalia.nix
+    ./home/niri.nix
+    ./home/gtk.nix
+    # Plasma
+    #./home/plasma.nix
   ];
 
   home.packages = with pkgs; [

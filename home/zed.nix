@@ -9,13 +9,13 @@
     extensions = [
       "nix"
       "toml"
-      "github-theme"
+      # "github-theme" # Plasma
     ];
 
     userSettings = {
-      theme = "GitHub Dark";
-      # Hyprland + Noctalia: written by Noctalia, see `theme` in home/noctalia.nix
-      # theme = "Noctalia Dark";
+      # Written by Noctalia, see `theme` in home/noctalia.nix
+      theme = "Noctalia Dark";
+      # theme = "GitHub Dark"; # Plasma
       buffer_font_family = "JetBrainsMono Nerd Font";
       ui_font_family = "JetBrainsMono Nerd Font";
       terminal.font_family = "JetBrainsMono Nerd Font";

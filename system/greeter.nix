@@ -22,7 +22,7 @@
         scheme_selector_position = "hidden";
       };
 
-      # Same as in home/hyprland.nix
+      # Same as in home/niri.nix
       output = {
         layout = "HDMI-A-1:0,0; eDP-1:3072,528";
         scales = "HDMI-A-1:1.25; eDP-1:1";

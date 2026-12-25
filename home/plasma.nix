@@ -1,6 +1,6 @@
 { config, ... }: {
   # GTK apps get their theme, cursor and fonts from Plasma itself, which syncs them over.
-  # (home/gtk.nix is for Hyprland only; with it, both would write the same files.)
+  # (home/gtk.nix is for niri only; with it, both would write the same files.)
   programs.plasma = {
     enable = true;
 
