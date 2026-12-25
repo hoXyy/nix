@@ -17,7 +17,7 @@
         # List them all with `noctalia theme --list-templates`
         templates = {
           builtin_ids = [
-            "hyprland"
+            "niri"
             "ghostty"
             "kcolorscheme"
             "gtk3"
@@ -32,6 +32,7 @@
         enabled = true;
         default.path = "${./wallpaper.png}";
       };
+      backdrop.enabled = true; # blurred, behind the workspaces in niri's overview
 
       location.auto_locate = true;
       weather.enabled = true;
@@ -72,7 +73,7 @@
         taskbar = {
           group_by_workspace = true;
           group_single_icon_per_app = false;
-          label_source = "name"; # Hyprland numbers the laptop's workspaces 11-19, but names them 1-9
+          label_source = "id"; # position on the monitor, same as in the keybinds
           workspace_label_placement = "inside";
           workspace_group_capsule = false;
           capsule_radius = 0;

@@ -52,7 +52,7 @@
     smallestReadableFont=Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
   '';
 
-  # KDE's file picker. Plasma picks it itself; under Hyprland, system/hyprland.nix does
+  # KDE's file picker. Plasma picks it itself; under niri, system/niri.nix does
   xdg.portal.extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
 
   # Drives and USB sticks in Dolphin
