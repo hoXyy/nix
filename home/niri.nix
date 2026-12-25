@@ -153,6 +153,12 @@ in
           };
         }
         {
+          window-rule = {
+            match._props.app-id = "^org[.]livesplit[.]LiveSplitOne$";
+            open-floating = true;
+          };
+        }
+        {
           # Steam puts its notifications in the corner itself, which X11 apps can't do in niri
           window-rule = {
             match._props = {
@@ -206,6 +212,7 @@ in
           # Window size and state
           "Mod+F" = "maximize-column"; # keeps the gaps and bar
           "Mod+Shift+F" = "fullscreen-window";
+          "Mod+Ctrl+F" = "toggle-windowed-fullscreen";
           "Mod+M" = "maximize-window-to-edges";
           "Mod+T" = "toggle-window-floating";
         }
