@@ -14,12 +14,12 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./system/graphics.nix
-    # niri + Noctalia
-    ./system/noctalia.nix
+    # niri + Dux
+    ./system/dux.nix
     ./system/niri.nix
     ./system/greeter.nix
     # Plasma. To switch back: uncomment this and comment out the three above, do the same
-    # in home.nix, and in flake.nix swap the noctalia inputs for plasma-manager (twice).
+    # in home.nix, and in flake.nix swap the dms input for plasma-manager (twice).
     # home/ghostty.nix, obs.nix, vscode.nix and zed.nix have a few lines to swap too.
     #./system/plasma.nix
     ./system/kde-apps.nix
@@ -250,6 +250,7 @@
     enableDefaultPackages = true;
     packages = with pkgs; [
       nerd-fonts.jetbrains-mono
+      (callPackage ./pkgs/google-sans-flex.nix { }) # Dux's interface font
       vista-fonts
       corefonts
       carlito

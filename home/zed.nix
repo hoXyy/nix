@@ -13,8 +13,8 @@
     ];
 
     userSettings = {
-      # Written by Noctalia, see `theme` in home/noctalia.nix
-      theme = "Noctalia Dark";
+      # Written by Dux, see home/dux.nix
+      theme = "DankShell Dark";
       # theme = "GitHub Dark"; # Plasma
       buffer_font_family = "JetBrainsMono Nerd Font";
       ui_font_family = "JetBrainsMono Nerd Font";

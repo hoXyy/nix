@@ -38,8 +38,21 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
-    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/cachix";
+    # Dux, the desktop shell. No `follows`: it's built with this config's nixpkgs either way.
+    dms.url = "github:duxlabs-dev/dux-shell/stable";
+
+    # Dux's login screen. Unlike the shell it has no `stable` branch, so change this one
+    # when the shell moves to 2.3.
+    dms-greeter = {
+      url = "github:duxlabs-dev/dux-greeter/stable-2.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dux-qt-runtime.follows = "dms/dux-qt-runtime"; # built once for both
+    };
+
+    dms-plugin-registry = {
+      url = "github:duxlabs-dev/dux-plugin-registry";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     livesplit-one-gtk = {
       url = "github:hoxyy/livesplit-one-gtk";
@@ -111,7 +124,9 @@
         in
         {
           axolotl = fromHome "axolotl";
-          headset-battery-indicator = fromHome "headset-battery-indicator";
+          # Patched in home/dux.nix, so an update can break it
+          dms-device-batteries =
+            cfg.config.home-manager.users.hoxi.programs.dank-material-shell.plugins.deviceBatteries.src;
         };
     };
 }

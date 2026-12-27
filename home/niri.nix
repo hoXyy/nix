@@ -6,10 +6,11 @@
   ...
 }:
 let
-  noctalia = command: {
+  dux = command: {
     spawn = [
-      "noctalia"
-      "msg"
+      "dms"
+      "ipc"
+      "call"
     ]
     ++ lib.splitString " " command;
   };
@@ -28,7 +29,9 @@ in
 {
   imports = [ ./niri-binds.nix ];
 
-  # Noctalia (bar, launcher, colors, ...) is in home/noctalia.nix.
+  # Dux (bar, launcher, colors, ...) is in home/dux.nix.
+  # It writes its own niri config to ~/.config/niri/dms, keybinds included. Only the colors
+  # are loaded from there (extraConfig below), so nothing else in its settings changes niri.
   # All options: https://niri-wm.github.io/niri/Configuration:-Introduction.html
   wayland.windowManager.niri = {
     enable = true;
@@ -71,7 +74,7 @@ in
           { proportion = 0.66667; }
         ];
         focus-ring.off = { };
-        border.width = 2; # colors come from Noctalia, see extraConfig
+        border.width = 2; # colors come from Dux, see extraConfig
         shadow = {
           on = { };
           softness = 10;
@@ -95,12 +98,10 @@ in
       hotkey-overlay.skip-at-startup = { };
       gestures.hot-corners.off = { };
 
-      # Lets clicking a notification in Noctalia focus the app
+      # Lets clicking a notification in Dux focus the app
       debug.honor-xdg-activation-with-invalid-serial = { };
 
       _children = [
-        { spawn-at-startup = "noctalia"; }
-
         {
           output = {
             _args = [ "HDMI-A-1" ];
@@ -131,11 +132,14 @@ in
           window-rule = {
             variable-refresh-rate = "fullscreen-only";
             on-xdg-activate = "focus";
+            # Rounded, to go with the bar. Clipped, or the apps' own square corners stick out.
+            geometry-corner-radius = 12;
+            clip-to-geometry = true;
           };
         }
         {
           window-rule = {
-            match._props.app-id = "^dev[.]noctalia[.]Noctalia$";
+            match._props.app-id = "^dev[.]duxlabs[.]shell$";
             open-floating = true;
             default-column-width.fixed = 1020;
             default-window-height.fixed = 900;
@@ -174,17 +178,18 @@ in
           };
         }
 
-        # Noctalia asks for blur itself. This blurs the windows behind it, not just the wallpaper.
+        # Dux asks for blur itself, if it's on in its settings.
+        # This blurs the windows behind it, not just the wallpaper.
         {
           layer-rule = {
-            match._props.namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)$";
+            match._props.namespace = "^dms:";
             background-effect.xray = false;
           };
         }
         # Blurred wallpaper behind the workspaces in the overview
         {
           layer-rule = {
-            match._props.namespace = "^noctalia-backdrop";
+            match._props.namespace = "^dms:blurwallpaper$";
             place-within-backdrop = true;
           };
         }
@@ -198,10 +203,10 @@ in
           # Apps and session
           "Mod+Return".spawn = "ghostty";
           "Mod+E".spawn = "dolphin";
-          "Mod+C" = noctalia "panel-toggle control-center";
+          "Mod+C" = dux "control-center toggle";
           "Mod+Q" = "close-window";
-          "Mod+Alt+L" = noctalia "session lock";
-          "Mod+Escape" = noctalia "panel-toggle session";
+          "Mod+Alt+L" = dux "lock lock";
+          "Mod+Escape" = dux "powermenu toggle";
           "Print" = "screenshot";
           "Shift+Print" = "screenshot-screen";
           "Alt+Print" = "screenshot-window";
@@ -221,7 +226,7 @@ in
         # On release, and only if nothing else was pressed
         "Mod" = {
           on = "release";
-          action = noctalia "panel-toggle launcher";
+          action = dux "launcher toggle";
         };
 
         # Frees the keyboard from apps that grab every shortcut
@@ -233,7 +238,7 @@ in
 
         # Mutes the mic in Discord and still deletes. niri can't trigger an app's global
         # shortcut from a bind, and swallows the key if the app gets it directly. So this
-        # taps F19, which is Discord's "Toggle Mute" shortcut (see dconf below).
+        # taps F19, which is Discord's "Toggle Mute" shortcut (home/dux.nix).
         # F19 because the default keymap turns F13-F18 and F20-F24 into other keys.
         "Delete" = {
           pass-through = true;
@@ -281,14 +286,15 @@ in
         "Mod+Minus".action.set-column-width = "-2%";
         "Mod+Equal".action.set-column-width = "+2%";
       }
-      # Media keys, through Noctalia so its popups show
+      # Media keys, through Dux so its popups show
       // withProps { allow-when-locked = true; } {
-        "XF86AudioRaiseVolume" = noctalia "volume-up";
-        "XF86AudioLowerVolume" = noctalia "volume-down";
-        "XF86AudioNext" = noctalia "media next";
-        "XF86AudioPrev" = noctalia "media previous";
-        "XF86MonBrightnessUp" = noctalia "brightness-up";
-        "XF86MonBrightnessDown" = noctalia "brightness-down";
+        "XF86AudioRaiseVolume" = dux "audio increment 5";
+        "XF86AudioLowerVolume" = dux "audio decrement 5";
+        "XF86AudioNext" = dux "mpris next";
+        "XF86AudioPrev" = dux "mpris previous";
+        # The space at the end is an empty argument: the current screen
+        "XF86MonBrightnessUp" = dux "brightness increment 5 ";
+        "XF86MonBrightnessDown" = dux "brightness decrement 5 ";
       }
       //
         withProps
@@ -297,34 +303,13 @@ in
             repeat = false;
           }
           {
-            "XF86AudioMute" = noctalia "volume-mute";
-            "XF86AudioPlay" = noctalia "media toggle";
+            "XF86AudioMute" = dux "audio mute";
+            "XF86AudioPlay" = dux "mpris playPause";
           };
 
-    # Colors, written by Noctalia whenever the wallpaper changes. Last, so they win.
+    # Colors, written by Dux whenever the wallpaper changes. Last, so they win.
     extraConfig = ''
-      include optional=true "${config.xdg.configHome}/niri/noctalia.kdl"
+      include optional=true "${config.xdg.configHome}/niri/dms/colors.kdl"
     '';
-  };
-
-  # Discord's "Toggle Mute" (registered through the global shortcuts portal) on F19, saved
-  # the way GNOME's settings do it, so Discord doesn't have to ask.
-  dconf.settings = with lib.hm.gvariant; {
-    "org/gnome/settings-daemon/global-shortcuts".applications = [ "discord" ];
-    "org/gnome/settings-daemon/global-shortcuts/discord".shortcuts = [
-      (mkTuple [
-        "discord-toggle-mute"
-        [
-          (mkDictionaryEntry [
-            "description"
-            (mkVariant "Toggle Mute")
-          ])
-          (mkDictionaryEntry [
-            "shortcuts"
-            (mkVariant [ "F19" ])
-          ])
-        ]
-      ])
-    ];
   };
 }

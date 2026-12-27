@@ -41,6 +41,9 @@
     };
   };
 
+  # Default apps, not just the browser. Apps (and Dux's settings) replace this file with their
+  # own copy, which made the next switch fail. So a switch always puts this one back.
+  home-manager.users.hoxi.xdg.configFile."mimeapps.list".force = true;
   home-manager.users.hoxi.xdg.mimeApps = {
     enable = true;
     defaultApplications =
@@ -52,6 +55,11 @@
         "x-scheme-handler/about"
         "x-scheme-handler/unknown"
       ] (_: "helium.desktop")
+      // lib.genAttrs [
+        "inode/directory"
+        "x-scheme-handler/file"
+        "x-scheme-handler/sftp"
+      ] (_: "org.kde.dolphin.desktop")
       // {
         "x-scheme-handler/bruno" = "bruno.desktop";
         "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
