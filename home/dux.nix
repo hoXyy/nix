@@ -7,11 +7,7 @@
 }:
 let
   json = pkgs.formats.json { };
-  # Named after its contents: Dux only makes new colors when the path changes.
-  wallpaperName = "wallpapers/nixos-${
-    lib.substring 0 8 (builtins.hashFile "sha256" ./wallpaper.png)
-  }.png";
-  wallpaper = "${config.xdg.dataHome}/${wallpaperName}";
+  wallpaper = "${./wallpaper.png}";
 
   # What Dux starts with the first time. After that it's all changed in its settings window.
   # To save the current look here: cp ~/.config/dms/settings.json home/dux-settings.json
@@ -72,10 +68,10 @@ in
     };
   };
 
-  # Runs when wallpaper.png changes, and replaces whatever was picked in Dux. Otherwise a
-  # wallpaper picked in Dux stays.
-  xdg.dataFile.${wallpaperName} = {
-    source = ./wallpaper.png;
+  # Dux doesn't read this file, it's only here to notice when wallpaper.png changes. Then Dux
+  # gets the new one, whatever was picked in its settings. Otherwise a wallpaper picked there stays.
+  xdg.stateFile."dms/nixos-wallpaper" = {
+    text = wallpaper;
     onChange = ''
       session="${config.xdg.stateHome}/dms/session.json"
       # At boot Dux isn't running yet, so it goes straight into the file
