@@ -41,6 +41,14 @@
     # Dux, the desktop shell. No `follows`: it's built with this config's nixpkgs either way.
     dms.url = "github:duxlabs-dev/dux-shell/stable";
 
+    # Dux's login screen. Unlike the shell it has no `stable` branch, so change this one
+    # when the shell moves to 2.3.
+    dms-greeter = {
+      url = "github:duxlabs-dev/dux-greeter/stable-2.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.dux-qt-runtime.follows = "dms/dux-qt-runtime"; # built once for both
+    };
+
     dms-plugin-registry = {
       url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";

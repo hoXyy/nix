@@ -1,11 +1,11 @@
-{ pkgs, unstable, ... }:
+{ inputs, pkgs, ... }:
 {
+  imports = [ inputs.dms-greeter.nixosModules.default ];
+
   # Login screen. Runs on greetd, inside its own niri; remembers the last user and session.
   # Its options are in Dux's settings, under Greeter.
-  services.displayManager.dux-greeter = {
+  programs.dms-greeter = {
     enable = true;
-    # Same version as the shell in home/dux.nix; 26.11 has an older one
-    package = unstable.dux-greeter;
     # Look and wallpaper are copied from Dux each time greetd starts
     configHome = "/home/hoxi";
 
