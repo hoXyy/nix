@@ -6,10 +6,6 @@
   unstable,
   ...
 }:
-
-let
-  headset-battery-indicator = pkgs.callPackage ./pkgs/headset-battery-indicator.nix { };
-in
 {
   programs.home-manager.enable = true;
   home.username = "hoxi";
@@ -25,8 +21,8 @@ in
     ./home/zed.nix
     ./home/flatpak.nix
     ./home/ghostty.nix
-    # niri + Noctalia, see configuration.nix
-    ./home/noctalia.nix
+    # niri + Dux, see configuration.nix
+    ./home/dux.nix
     ./home/niri.nix
     ./home/gtk.nix
     # Plasma
@@ -39,7 +35,6 @@ in
     nixfmt
     nil
     (pkgs.callPackage ./pkgs/axolotl.nix { })
-    headset-battery-indicator
     unstable.discord
     android-tools
     kdePackages.kate
@@ -62,7 +57,6 @@ in
     enable = true;
     entries = [
       "${unstable.discord}/share/applications/discord.desktop"
-      "${headset-battery-indicator}/share/applications/headset-battery-indicator.desktop"
       "${unstable.steam}/share/applications/steam.desktop"
     ];
   };

@@ -26,6 +26,9 @@ in
       package = pkgs.kdePackages.breeze-icons;
       name = "breeze-dark";
     };
+    # Colors, written by Dux
+    gtk3.extraCss = ''@import url("dank-colors.css");'';
+    gtk4.extraCss = ''@import url("dank-colors.css");'';
     gtk3.extraConfig = {
       gtk-application-prefer-dark-theme = true;
       gtk-decoration-layout = buttonLayout;
@@ -42,6 +45,9 @@ in
   xdg.configFile = {
     "gtk-3.0/settings.ini".force = true;
     "gtk-4.0/settings.ini".force = true;
+    # Noctalia left its own here
+    "gtk-3.0/gtk.css".force = true;
+    "gtk-4.0/gtk.css".force = true;
   };
 
   dconf.settings."org/gnome/desktop/wm/preferences".button-layout = buttonLayout;

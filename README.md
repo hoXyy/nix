@@ -1,6 +1,6 @@
 # hoxi's NixOS config
 
-Flake-based NixOS config (niri, Noctalia, Home Manager).
+Flake-based NixOS config (niri, Dux, Home Manager).
 
 ## Setting up on a fresh NixOS install
 

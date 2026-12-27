@@ -37,9 +37,9 @@
     cursorTheme=Adwaita
   '';
 
-  # Global shortcuts apps ask for (Discord, OBS): this shows the dialog and stores them.
-  # To change them: `XDG_CURRENT_DESKTOP=GNOME gnome-control-center`
-  environment.systemPackages = [ pkgs.gnome-control-center ];
+  # Opens links and files through the portal, so outside of Steam's sandbox. A Helium started in
+  # there uses the same profile but can't see its policies, and removes the forced extensions.
+  xdg.portal.xdgOpenUsePortal = true;
 
   # Fakes key presses for the Discord mute bind in home/niri.nix.
   # Anything in the ydotool group can do that.

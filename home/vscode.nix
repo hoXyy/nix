@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   unstable,
   ...
@@ -8,17 +9,24 @@ let
   marketplace =
     (pkgs.nix-vscode-extensions.forVSCodeVersion unstable.vscode-fhs.version).vscode-marketplace;
 
-  # niri + Noctalia only (for Plasma, swap the commented-out lines below).
-  # Noctalia rewrites the theme when the wallpaper changes, but extensions installed by Nix
-  # are read-only. So the theme file in this one is a link to where Noctalia writes it.
-  themeFile = "${config.xdg.dataHome}/noctalia-vscode/theme.json";
-  noctaliaTheme = marketplace.noctalia.noctaliatheme.overrideAttrs {
-    postInstall = "ln -sf ${themeFile} $out/$installPrefix/themes/NoctaliaTheme-color-theme.json";
+  # niri + Dux only (for Plasma, swap the commented-out lines below).
+  # Dux rewrites the theme when the wallpaper changes, but extensions installed by Nix are
+  # read-only. So the theme files in this one are links to where Dux writes them: a folder
+  # it takes for its extension, because of the name.
+  themeDir = ".vscode/extensions/danklinux.dms-theme-output";
+  duxTheme = pkgs.vscode-utils.buildVscodeExtension {
+    pname = "dux-vscode-theme";
+    version = "0.0.3";
+    src = "${inputs.dms}/quickshell/matugen/dms-theme.vsix";
+    vscodeExtPublisher = "danklinux";
+    vscodeExtName = "dms-theme";
+    vscodeExtUniqueId = "danklinux.dms-theme";
+    postInstall = ''
+      for theme in $out/$installPrefix/themes/*.json; do
+        ln -sf "${config.home.homeDirectory}/${themeDir}/themes/$(basename "$theme")" "$theme"
+      done
+    '';
     dontCheckForBrokenSymlinks = true;
-  };
-  themeTemplate = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/noctalia-dev/community-templates/b5b2a09bc7dc81f68548d95631233b02105f9b28/vscode/vscode.json";
-    hash = "sha256-+ttwrR5teOo4vIth6oumaC/zbCI8xWCYN7uilzAebC8=";
   };
 in
 {
@@ -38,12 +46,12 @@ in
         livesplit.splitscript
         redhat.vscode-yaml
         tamasfe.even-better-toml
-        noctaliaTheme
+        duxTheme
         # github.github-vscode-theme # Plasma
       ];
 
       userSettings = {
-        "workbench.colorTheme" = "NoctaliaTheme";
+        "workbench.colorTheme" = "Dynamic Base16 DankShell (Dark)";
         # "workbench.colorTheme" = "GitHub Dark"; # Plasma
         "workbench.experimental.modernUI" = false;
 
@@ -62,8 +70,6 @@ in
     };
   };
 
-  programs.noctalia.settings.theme.templates.user.vscode = {
-    input_path = "${themeTemplate}";
-    output_path = themeFile;
-  };
+  # Has to exist for Dux to write the theme
+  home.file."${themeDir}/themes/.keep".text = "";
 }

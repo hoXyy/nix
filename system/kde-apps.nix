@@ -50,6 +50,10 @@
     menuFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     toolBarFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     smallestReadableFont=Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+    # Written by Dux from the wallpaper's colors
+    [UiSettings]
+    ColorScheme=DankMatugen
   '';
 
   # KDE's file picker. Plasma picks it itself; under niri, system/niri.nix does
@@ -58,7 +62,7 @@
   # Drives and USB sticks in Dolphin
   services.udisks2.enable = true;
 
-  # Battery and power profiles, used by Plasma (and Noctalia)
+  # Battery and power profiles, used by Plasma (and Dux)
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 

@@ -1,43 +1,69 @@
-{ inputs, pkgs, ... }:
+{ pkgs, unstable, ... }:
 {
-  imports = [ inputs.noctalia-greeter.nixosModules.default ];
-
-  # Login screen. Runs on greetd; remembers the last session picked.
-  # All options: https://docs.noctalia.dev/greeter/configuration/
-  services.displayManager.noctalia-greeter = {
+  # Login screen. Runs on greetd, inside its own niri; remembers the last user and session.
+  # Its options are in Dux's settings, under Greeter.
+  services.displayManager.dux-greeter = {
     enable = true;
-    # Lets Noctalia update the look of the login screen without a password, and nothing else.
-    passwordless-sync-users = [ "hoxi" ];
-    settings = {
-      user.default = "hoxi";
-      clock.position = "top-center"; # the default spot covers the middle of the wallpaper
+    # Same version as the shell in home/dux.nix; 26.11 has an older one
+    package = unstable.dux-greeter;
+    # Look and wallpaper are copied from Dux each time greetd starts
+    configHome = "/home/hoxi";
 
-      appearance = {
-        # Colors and wallpaper are copied over by Noctalia whenever they change
-        # (`greeter_sync` in home/noctalia.nix). Setting them here would override that.
-        scheme = "Synced";
-        theme_mode = "dark";
-        corner_radius_scale = 0.0;
-        font_family = "JetBrainsMono Nerd Font";
-        scheme_selector_position = "hidden";
-      };
+    compositor = {
+      name = "niri";
+      # Replaces the default config, so it has the greeter's basics too.
+      # Outputs, keyboard, mouse and cursor are the same as in home/niri.nix
+      customConfig = ''
+        environment {
+            DMS_RUN_GREETER "1"
+        }
+        hotkey-overlay {
+            skip-at-startup
+        }
+        gestures {
+            hot-corners {
+                off
+            }
+        }
+        layout {
+            background-color "#000000"
+        }
 
-      # Same as in home/niri.nix
-      output = {
-        layout = "HDMI-A-1:0,0; eDP-1:3072,528";
-        scales = "HDMI-A-1:1.25; eDP-1:1";
-        refresh_rate = "HDMI-A-1:120; eDP-1:165";
-      };
-      keyboard.layout = "pl";
-      pointer = {
-        accel_profile = "flat";
-        accel_speed = 0.4;
-      };
-      cursor = {
-        theme = "Adwaita";
-        size = 24;
-        path = "${pkgs.adwaita-icon-theme}/share/icons";
-      };
+        input {
+            keyboard {
+                xkb {
+                    layout "pl"
+                }
+                numlock
+            }
+            mouse {
+                accel-profile "flat"
+                accel-speed 0.4
+            }
+            touchpad {
+                tap
+            }
+        }
+        cursor {
+            xcursor-theme "Adwaita"
+            xcursor-size 24
+        }
+
+        output "HDMI-A-1" {
+            mode "3840x2160@120"
+            scale 1.25
+            position x=0 y=0
+            focus-at-startup
+        }
+        output "eDP-1" {
+            mode "1920x1200@165"
+            scale 1
+            position x=3072 y=528
+        }
+      '';
     };
   };
+
+  # The cursor theme, which is otherwise only installed for the user
+  environment.systemPackages = [ pkgs.adwaita-icon-theme ];
 }

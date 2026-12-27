@@ -40,6 +40,8 @@ in
     llmAgentsPackages.claude-code
     llmAgentsPackages.claude-desktop
     fnm
+    python3
+    uv # Python versions and packages per project, like fnm for Node
     llmAgentsPackages.t3code
     llmAgentsPackages.t3code-desktop
     gh
