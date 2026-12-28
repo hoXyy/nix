@@ -47,7 +47,6 @@ in
           xkb.layout = "pl";
           numlock = { };
         };
-        # niri can't set up single devices, so this is for every mouse
         mouse = {
           accel-profile = "flat";
           accel-speed = 0.4;
@@ -55,6 +54,8 @@ in
         touchpad = {
           tap = { };
           dwt = { }; # off while typing
+          natural-scroll = { };
+          middle-emulation = { };
         };
       };
 
