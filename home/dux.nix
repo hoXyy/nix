@@ -7,7 +7,7 @@
 }:
 let
   json = pkgs.formats.json { };
-  wallpaper = "${./wallpaper.png}";
+  wallpaper = "${./wallpaper.jpg}";
 
   # What Dux starts with the first time. After that it's all changed in its settings window.
   # To save the current look here: cp ~/.config/dms/settings.json home/dux-settings.json
