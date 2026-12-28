@@ -228,6 +228,7 @@
     avidemux
     imagemagick
     kdePackages.kalk
+    libnotify
   ];
 
   # Enable Flatpak, needed for nix-flatpak to work
