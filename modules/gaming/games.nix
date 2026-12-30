@@ -78,6 +78,7 @@ in
     chatterino7
     dlss-swapper
     unstable.scopebuddy
+    unstable.sc-controller # Steam Controller stuff
   ];
 
   home-manager.users.hoxi.xdg.autostart.entries = [
