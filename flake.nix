@@ -10,13 +10,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Plasma, see the commented-out imports in configuration.nix
-    # plasma-manager = {
-    #   url = "github:nix-community/plasma-manager";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    #   inputs.home-manager.follows = "home-manager";
-    # };
-
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -69,7 +62,6 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
-      home-manager,
       ...
     }:
     let
@@ -83,31 +75,7 @@
       nixosConfigurations.hoxi-nixos = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs unstable; };
-        modules = [
-          ./configuration.nix
-          inputs.nix-index-database.nixosModules.default
-          inputs.chaotic.nixosModules.nyx-cache
-          inputs.chaotic.nixosModules.nyx-overlay
-          inputs.chaotic.nixosModules.nyx-registry
-          {
-            nixpkgs.overlays = [
-              inputs.nix-vscode-extensions.overlays.default
-            ];
-          }
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "hm-backup";
-              extraSpecialArgs = { inherit inputs unstable; };
-              sharedModules = [
-                # inputs.plasma-manager.homeModules.plasma-manager
-              ];
-              users.hoxi = import ./home.nix;
-            };
-          }
-        ];
+        modules = [ ./hosts/hoxi-nixos ];
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
@@ -124,7 +92,7 @@
         in
         {
           axolotl = fromHome "axolotl";
-          # Patched in home/dux.nix, so an update can break it
+          # Patched in modules/desktop/dux, so an update can break it
           dms-device-batteries =
             cfg.config.home-manager.users.hoxi.programs.dank-material-shell.plugins.deviceBatteries.src;
         };
