@@ -21,6 +21,9 @@
         font-size = 11;
         # Servers don't know Ghostty's terminal type, so make ssh handle it.
         shell-integration-features = "ssh-env,ssh-terminfo";
+        window-padding-x = 4;
+        window-padding-y = 4;
+        window-padding-color = "extend";
       };
     };
 
