@@ -137,11 +137,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798638461,
-        "narHash": "sha256-9j4Iom66aqET/Bj2dGcU4wM9tukqC01qXJxsUf4x+xs=",
+        "lastModified": 1798685288,
+        "narHash": "sha256-FmtxegQSdT8rxAdkFipZ4zLLGO2V68rT80SQ6ezYgOs=",
         "owner": "duxlabs-dev",
         "repo": "dux-plugin-registry",
-        "rev": "8817834d79cc9e1373569960c4c2ba7790182f0c",
+        "rev": "aa94e95ae4472095dd74211c76b2bac066acc5fa",
         "type": "github"
       },
       "original": {
@@ -353,11 +353,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798668819,
-        "narHash": "sha256-DixDEGVRTxhMP7bfU/FlCapdR7MlnhBB9pYu4YxECsY=",
+        "lastModified": 1798693626,
+        "narHash": "sha256-A2Es/buLEWDnLe0tH9He+GGsDXQA98tbVgv5fDJ8MdE=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "39de7f0122dcd763a3db2a49bd72b2b142b2dfd8",
+        "rev": "cf1d4ae3c3f26279ae2cd4029f3e6d12bd70329b",
         "type": "github"
       },
       "original": {
@@ -409,11 +409,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798609729,
-        "narHash": "sha256-QUcEwqCQAhKmqShXTLPACAvq4e8ZHhXNG0BLm6XCG+I=",
+        "lastModified": 1798696163,
+        "narHash": "sha256-TTdV4IwAt4lq9yNdW9gTdy5sL5ZnSg8hflCc/GTOlE0=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "3620d945ddb3403c063a6edecb6cf43c7d14153a",
+        "rev": "145611b0b816a6bff1317716e2010e14a74e6fef",
         "type": "github"
       },
       "original": {
