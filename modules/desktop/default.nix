@@ -16,7 +16,7 @@
       "niri"
       "plasma"
     ];
-    default = "niri";
+    default = "plasma";
     description = "Which desktop to use. niri comes with Dux.";
   };
 
