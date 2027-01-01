@@ -2,7 +2,17 @@
 {
   imports = [ inputs.dms-greeter.nixosModules.default ];
 
-  # Login screen. Runs on greetd, inside its own niri; remembers the last user and session.
+  # Binary cache for Dux's Qt runtime, which takes a while to build
+  nix.settings = {
+    extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+    extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+  };
+
+  # User details and profile pictures, for Dux and the login screen
+  services.accounts-daemon.enable = true;
+
+  # Login screen, for every desktop. Runs on greetd, inside its own niri; remembers the last
+  # user and session.
   # Its options are in Dux's settings, under Greeter.
   programs.dms-greeter = {
     enable = true;
@@ -11,6 +21,7 @@
 
     compositor = {
       name = "niri";
+      package = pkgs.niri_git; # same as in modules/desktop/niri, which can be off
       # Replaces the default config, so it has the greeter's basics too.
       # Outputs, keyboard, mouse and cursor are the same as in modules/desktop/niri
       customConfig = ''

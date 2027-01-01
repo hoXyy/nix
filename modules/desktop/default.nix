@@ -1,3 +1,4 @@
+{ lib, ... }:
 {
   imports = [
     ./default-apps.nix
@@ -8,4 +9,19 @@
     ./kde-apps.nix
     ./niri
   ];
+
+  options.my.desktop = lib.mkOption {
+    type = lib.types.enum [ "niri" ];
+    default = "niri";
+    description = "Which desktop to use. niri comes with Dux.";
+  };
+
+  # For every desktop
+  config = {
+    environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Electron/Chromium apps on Wayland
+
+    # Opens links and files through the portal, so outside of Steam's sandbox. A Helium started in
+    # there uses the same profile but can't see its policies, and removes the forced extensions.
+    xdg.portal.xdgOpenUsePortal = true;
+  };
 }
