@@ -23,13 +23,15 @@ A new file has to be added to the `imports` of the `default.nix` next to it.
 Modules check it for anything that differs between the two.
 
 Plasma is also built as a specialisation, so it's always in the boot menu, as the entry with
-`plasma` in its name. Or switch without the menu, then reboot or log out:
+`plasma` in its name. Without picking an entry, niri starts.
+
+To switch, reboot and pick the other one. Don't switch while logged in: the two have different
+login managers, so that can end the session. When updating from Plasma, use `boot` instead of
+`switch` for the same reason, then reboot:
 
 ```bash
-sudo nixos-rebuild switch --flake ~/nixos-config#hoxi-nixos --specialisation plasma
+sudo nixos-rebuild boot --flake ~/nixos-config#hoxi-nixos
 ```
-
-A plain `switch` goes back to niri, so add `--specialisation plasma` when updating from Plasma.
 
 ## Setting up on a fresh NixOS install
 

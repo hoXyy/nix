@@ -13,6 +13,16 @@ in
   config = lib.mkIf (config.my.desktop == "plasma") {
     services.desktopManager.plasma6.enable = true;
 
+    # Login screen. Only one can be on, so greeter.nix is for niri only.
+    services.displayManager.plasma-login-manager.enable = true;
+    environment.etc."plasmalogin.conf.d/50-wallpaper.conf".text = ''
+      [Greeter]
+      WallpaperPluginId=org.kde.image
+
+      [Greeter][Wallpaper][org.kde.image][General]
+      Image=file://${wallpaper}
+    '';
+
     # Remove some Plasma stuff I don't need
     programs.kde-pim.enable = false;
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
