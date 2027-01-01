@@ -1,8 +1,14 @@
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [ inputs.laminix.nixosModules.default ];
 
-  # KDE apps and the services they need, without Plasma
+  # KDE apps and the services they need, for every desktop
   environment.systemPackages = with pkgs.kdePackages; [
     dolphin
     dolphin-plugins
@@ -52,19 +58,21 @@
     menuFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     toolBarFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     smallestReadableFont=Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+  ''
+  + lib.optionalString (config.my.desktop == "niri") ''
 
     # Written by Dux from the wallpaper's colors
     [UiSettings]
     ColorScheme=DankMatugen
   '';
 
-  # KDE's file picker. modules/desktop/niri picks it
+  # KDE's file picker. Plasma picks it itself; for niri, modules/desktop/niri does
   xdg.portal.extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
 
   # Drives and USB sticks in Dolphin
   services.udisks2.enable = true;
 
-  # Battery and power profiles, used by Dux
+  # Battery and power profiles, used by Dux and Plasma
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 

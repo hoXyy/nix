@@ -1,4 +1,12 @@
-{ unstable, ... }:
+{
+  config,
+  lib,
+  unstable,
+  ...
+}:
+let
+  plasma = config.my.desktop == "plasma";
+in
 {
   home-manager.users.hoxi = {
     programs.zed-editor = {
@@ -10,11 +18,12 @@
       extensions = [
         "nix"
         "toml"
-      ];
+      ]
+      ++ lib.optional plasma "github-theme";
 
       userSettings = {
-        # Written by Dux, see modules/desktop/dux
-        theme = "DankShell Dark";
+        # DankShell is written by Dux, see modules/desktop/dux
+        theme = if plasma then "GitHub Dark" else "DankShell Dark";
         buffer_font_family = "JetBrainsMono Nerd Font";
         ui_font_family = "JetBrainsMono Nerd Font";
         terminal.font_family = "JetBrainsMono Nerd Font";

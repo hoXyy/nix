@@ -8,10 +8,14 @@
     ./gtk.nix
     ./kde-apps.nix
     ./niri
+    ./plasma.nix
   ];
 
   options.my.desktop = lib.mkOption {
-    type = lib.types.enum [ "niri" ];
+    type = lib.types.enum [
+      "niri"
+      "plasma"
+    ];
     default = "niri";
     description = "Which desktop to use. niri comes with Dux.";
   };

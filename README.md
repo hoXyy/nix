@@ -1,6 +1,6 @@
 # hoxi's NixOS config
 
-Flake-based NixOS config (niri, Dux, Home Manager).
+Flake-based NixOS config (niri with Dux, or Plasma; Home Manager).
 
 ## Layout
 
@@ -9,13 +9,27 @@ One file can set both; the Home Manager part goes under `home-manager.users.hoxi
 
 - `hosts/hoxi-nixos/` — this machine: hardware, kernel, GPU, drives
 - `modules/core/` — Nix, boot, user, locale, audio, network, command-line tools
-- `modules/desktop/` — niri, Dux, login screen, GTK and KDE apps' looks, fonts, default apps
+- `modules/desktop/` — niri, Dux, Plasma, login screen, GTK and KDE apps' looks, fonts, default apps
 - `modules/apps/` — browser, terminal, Discord, OBS, ...
 - `modules/dev/` — shell, git, editors, toolchains, containers and VMs
 - `modules/gaming/` — Steam, launchers, emulators, LiveSplit
 - `pkgs/` — packages that aren't in nixpkgs
 
 A new file has to be added to the `imports` of the `default.nix` next to it.
+
+## Switching desktops
+
+`my.desktop` in `hosts/hoxi-nixos/default.nix` picks the desktop: `"niri"` (with Dux) or `"plasma"`.
+Modules check it for anything that differs between the two.
+
+Plasma is also built as a specialisation, so it's always in the boot menu, as the entry with
+`plasma` in its name. Or switch without the menu, then reboot or log out:
+
+```bash
+sudo nixos-rebuild switch --flake ~/nixos-config#hoxi-nixos --specialisation plasma
+```
+
+A plain `switch` goes back to niri, so add `--specialisation plasma` when updating from Plasma.
 
 ## Setting up on a fresh NixOS install
 

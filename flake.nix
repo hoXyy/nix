@@ -47,6 +47,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Plasma's settings, for modules/desktop/plasma.nix
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     livesplit-one-gtk = {
       url = "github:hoxyy/livesplit-one-gtk";
     };
