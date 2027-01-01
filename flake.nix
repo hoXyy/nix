@@ -90,9 +90,20 @@
       # Used in CI
       checks.${system} =
         let
-          cfg = self.nixosConfigurations.hoxi-nixos;
-          plasma = cfg.config.specialisation.plasma.configuration;
           lib = nixpkgs.lib;
+          # The config with a given desktop, whichever one is the default
+          withDesktop =
+            desktop:
+            (self.nixosConfigurations.hoxi-nixos.extendModules {
+              modules = [
+                {
+                  my.desktop = lib.mkForce desktop;
+                  specialisation = lib.mkForce { };
+                }
+              ];
+            }).config;
+          niri = withDesktop "niri";
+          plasma = withDesktop "plasma";
           fromHome =
             config: name:
             lib.findFirst (
@@ -100,11 +111,11 @@
             ) (throw "checks: ${name} not in home.packages") config.home-manager.users.hoxi.home.packages;
         in
         {
-          axolotl = fromHome cfg.config "axolotl";
+          axolotl = fromHome plasma "axolotl";
           headset-battery-indicator = fromHome plasma "headset-battery-indicator";
           # Patched in modules/desktop/dux, so an update can break it
           dms-device-batteries =
-            cfg.config.home-manager.users.hoxi.programs.dank-material-shell.plugins.deviceBatteries.src;
+            niri.home-manager.users.hoxi.programs.dank-material-shell.plugins.deviceBatteries.src;
         };
     };
 }

@@ -22,12 +22,12 @@ A new file has to be added to the `imports` of the `default.nix` next to it.
 `my.desktop` in `hosts/hoxi-nixos/default.nix` picks the desktop: `"niri"` (with Dux) or `"plasma"`.
 Modules check it for anything that differs between the two.
 
-Plasma is also built as a specialisation, so it's always in the boot menu, as the entry with
-`plasma` in its name. Without picking an entry, niri starts.
+The other one is also built, as a specialisation, so it's always in the boot menu as the entry
+with its name in parentheses. Without picking an entry, the default starts.
 
 To switch, reboot and pick the other one. Don't switch while logged in: the two have different
-login managers, so that can end the session. When updating from Plasma, use `boot` instead of
-`switch` for the same reason, then reboot:
+login managers, so that can end the session. For the same reason, when updating from the one that
+isn't the default, use `boot` instead of `switch`, then reboot:
 
 ```bash
 sudo nixos-rebuild boot --flake ~/nixos-config#hoxi-nixos
