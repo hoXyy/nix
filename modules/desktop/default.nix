@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 {
   imports = [
     ./default-apps.nix
@@ -22,6 +22,9 @@
 
   # For every desktop
   config = {
+    # Show the desktop in the boot menu. Only specialisations get their name there by default.
+    system.nixos.tags = [ config.my.desktop ];
+
     environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Electron/Chromium apps on Wayland
 
     # Opens links and files through the portal, so outside of Steam's sandbox. A Helium started in
