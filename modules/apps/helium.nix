@@ -1,4 +1,14 @@
-{ inputs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  plasma = config.my.desktop == "plasma";
+  hostFile = "chromium/native-messaging-hosts/org.kde.plasma.browser_integration.json";
+in
 {
   imports = [ inputs.helium.nixosModules.default ];
 
@@ -30,7 +40,13 @@
         "mnjggcdmjocbbbhaepdhchncahnbgone" # SponsorBlock
         "fadndhdgpmmaapbmfcknlfgcflmmmieb" # FrankerFaceZ
         "kdbmhfkmnlmbkgbabkdealhhbfhlmmon" # SteamDB
-      ];
+      ]
+      ++ lib.optional plasma "cimiefiiaegbelhefglklhhakcgmhkai"; # Plasma Integration
     };
+  };
+
+  # Lets the Plasma Integration extension talk to Plasma
+  environment.etc = lib.mkIf plasma {
+    ${hostFile}.source = "${pkgs.kdePackages.plasma-browser-integration}/etc/${hostFile}";
   };
 }

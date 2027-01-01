@@ -1,6 +1,6 @@
 # hoxi's NixOS config
 
-Flake-based NixOS config (niri, Dux, Home Manager).
+Flake-based NixOS config (niri with Dux, or Plasma; Home Manager).
 
 ## Layout
 
@@ -9,13 +9,29 @@ One file can set both; the Home Manager part goes under `home-manager.users.hoxi
 
 - `hosts/hoxi-nixos/` — this machine: hardware, kernel, GPU, drives
 - `modules/core/` — Nix, boot, user, locale, audio, network, command-line tools
-- `modules/desktop/` — niri, Dux, login screen, GTK and KDE apps' looks, fonts, default apps
+- `modules/desktop/` — niri, Dux, Plasma, login screen, GTK and KDE apps' looks, fonts, default apps
 - `modules/apps/` — browser, terminal, Discord, OBS, ...
 - `modules/dev/` — shell, git, editors, toolchains, containers and VMs
 - `modules/gaming/` — Steam, launchers, emulators, LiveSplit
 - `pkgs/` — packages that aren't in nixpkgs
 
 A new file has to be added to the `imports` of the `default.nix` next to it.
+
+## Switching desktops
+
+`my.desktop` in `hosts/hoxi-nixos/default.nix` picks the desktop: `"niri"` (with Dux) or `"plasma"`.
+Modules check it for anything that differs between the two.
+
+The other one is also built, as a specialisation, so it's always in the boot menu as the entry
+with its name in parentheses. Without picking an entry, the default starts.
+
+To switch, reboot and pick the other one. Don't switch while logged in: the two have different
+login managers, so that can end the session. For the same reason, when updating from the one that
+isn't the default, use `boot` instead of `switch`, then reboot:
+
+```bash
+sudo nixos-rebuild boot --flake ~/nixos-config#hoxi-nixos
+```
 
 ## Setting up on a fresh NixOS install
 

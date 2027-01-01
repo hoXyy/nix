@@ -1,8 +1,14 @@
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [ inputs.laminix.nixosModules.default ];
 
-  # KDE apps and the services they need, without Plasma
+  # KDE apps and the services they need, for every desktop
   environment.systemPackages = with pkgs.kdePackages; [
     dolphin
     dolphin-plugins
@@ -43,11 +49,14 @@
     pkgs.runCommand "plasma-applications.menu" { }
       "cp ${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu $out";
 
-  # Dolphin's "Open Terminal Here", and the font in KDE apps
+  # Dolphin's "Open Terminal Here", and the look of KDE apps under niri
   environment.etc."xdg/kdeglobals".text = ''
     [General]
     TerminalApplication=ghostty
     TerminalService=com.mitchellh.ghostty.desktop
+  ''
+  # Plasma has its own fonts (Noto Sans) and colors. The fonts still belong to [General].
+  + lib.optionalString (config.my.desktop == "niri") ''
     font=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     menuFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     toolBarFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
@@ -58,13 +67,13 @@
     ColorScheme=DankMatugen
   '';
 
-  # KDE's file picker. modules/desktop/niri picks it
+  # KDE's file picker. Plasma picks it itself; for niri, modules/desktop/niri does
   xdg.portal.extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
 
   # Drives and USB sticks in Dolphin
   services.udisks2.enable = true;
 
-  # Battery and power profiles, used by Dux
+  # Battery and power profiles, used by Dux and Plasma
   services.upower.enable = true;
   services.power-profiles-daemon.enable = true;
 

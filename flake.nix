@@ -47,6 +47,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Plasma's settings, for modules/desktop/plasma.nix
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     livesplit-one-gtk = {
       url = "github:hoxyy/livesplit-one-gtk";
     };
@@ -83,18 +90,32 @@
       # Used in CI
       checks.${system} =
         let
-          cfg = self.nixosConfigurations.hoxi-nixos;
           lib = nixpkgs.lib;
-          hmPackages = cfg.config.home-manager.users.hoxi.home.packages;
+          # The config with a given desktop, whichever one is the default
+          withDesktop =
+            desktop:
+            (self.nixosConfigurations.hoxi-nixos.extendModules {
+              modules = [
+                {
+                  my.desktop = lib.mkForce desktop;
+                  specialisation = lib.mkForce { };
+                }
+              ];
+            }).config;
+          niri = withDesktop "niri";
+          plasma = withDesktop "plasma";
           fromHome =
-            name:
-            lib.findFirst (p: lib.getName p == name) (throw "checks: ${name} not in home.packages") hmPackages;
+            config: name:
+            lib.findFirst (
+              p: lib.getName p == name
+            ) (throw "checks: ${name} not in home.packages") config.home-manager.users.hoxi.home.packages;
         in
         {
-          axolotl = fromHome "axolotl";
+          axolotl = fromHome plasma "axolotl";
+          headset-battery-indicator = fromHome plasma "headset-battery-indicator";
           # Patched in modules/desktop/dux, so an update can break it
           dms-device-batteries =
-            cfg.config.home-manager.users.hoxi.programs.dank-material-shell.plugins.deviceBatteries.src;
+            niri.home-manager.users.hoxi.programs.dank-material-shell.plugins.deviceBatteries.src;
         };
     };
 }

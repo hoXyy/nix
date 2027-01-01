@@ -1,15 +1,18 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   unstable,
   ...
 }:
 let
+  plasma = config.my.desktop == "plasma";
   homeDirectory = config.users.users.hoxi.home;
   marketplace =
     (pkgs.nix-vscode-extensions.forVSCodeVersion unstable.vscode-fhs.version).vscode-marketplace;
 
+  # Only used with Dux, so under niri.
   # Dux rewrites the theme when the wallpaper changes, but extensions installed by Nix are
   # read-only. So the theme files in this one are links to where Dux writes them: a folder
   # it takes for its extension, because of the name.
@@ -49,11 +52,11 @@ in
           livesplit.splitscript
           redhat.vscode-yaml
           tamasfe.even-better-toml
-          duxTheme
+          (if plasma then github.github-vscode-theme else duxTheme)
         ];
 
         userSettings = {
-          "workbench.colorTheme" = "Dynamic Base16 DankShell (Dark)";
+          "workbench.colorTheme" = if plasma then "GitHub Dark" else "Dynamic Base16 DankShell (Dark)";
           "workbench.experimental.modernUI" = false;
 
           "editor.fontFamily" = "'JetBrainsMono Nerd Font', monospace";
@@ -72,6 +75,6 @@ in
     };
 
     # Has to exist for Dux to write the theme
-    home.file."${themeDir}/themes/.keep".text = "";
+    home.file = lib.mkIf (!plasma) { "${themeDir}/themes/.keep".text = ""; };
   };
 }
