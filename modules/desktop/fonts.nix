@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   fonts = {
     enableDefaultPackages = true;
@@ -25,7 +30,8 @@
           "Hack"
           "Noto Sans Mono"
         ];
-        sansSerif = [
+        # Plasma sets Noto Sans itself
+        sansSerif = lib.mkIf (config.my.desktop == "niri") [
           "Adwaita Sans"
           "Noto Sans"
         ];

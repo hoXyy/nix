@@ -49,17 +49,18 @@
     pkgs.runCommand "plasma-applications.menu" { }
       "cp ${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu $out";
 
-  # Dolphin's "Open Terminal Here", and the font in KDE apps
+  # Dolphin's "Open Terminal Here", and the look of KDE apps under niri
   environment.etc."xdg/kdeglobals".text = ''
     [General]
     TerminalApplication=ghostty
     TerminalService=com.mitchellh.ghostty.desktop
+  ''
+  # Plasma has its own fonts (Noto Sans) and colors. The fonts still belong to [General].
+  + lib.optionalString (config.my.desktop == "niri") ''
     font=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     menuFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     toolBarFont=Adwaita Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
     smallestReadableFont=Adwaita Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-  ''
-  + lib.optionalString (config.my.desktop == "niri") ''
 
     # Written by Dux from the wallpaper's colors
     [UiSettings]
