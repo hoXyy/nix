@@ -7,6 +7,7 @@
 }:
 let
   wallpaper = "${./dux/wallpaper.jpg}";
+  headset-battery-indicator = pkgs.callPackage ../../pkgs/headset-battery-indicator.nix { };
 in
 {
   # Only what Plasma itself needs. Apps and services niri uses too are in kde-apps.nix.
@@ -51,6 +52,13 @@ in
 
     home-manager.users.hoxi = {
       imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
+
+      # Headset battery in the tray, which Plasma's battery widget doesn't show.
+      # Dux has its own (the deviceBatteries plugin).
+      home.packages = [ headset-battery-indicator ];
+      xdg.autostart.entries = [
+        "${headset-battery-indicator}/share/applications/headset-battery-indicator.desktop"
+      ];
 
       # GTK apps get their theme, cursor and fonts from Plasma itself, which syncs them over.
       programs.plasma = {

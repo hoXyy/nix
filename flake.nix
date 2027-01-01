@@ -91,14 +91,17 @@
       checks.${system} =
         let
           cfg = self.nixosConfigurations.hoxi-nixos;
+          plasma = cfg.config.specialisation.plasma.configuration;
           lib = nixpkgs.lib;
-          hmPackages = cfg.config.home-manager.users.hoxi.home.packages;
           fromHome =
-            name:
-            lib.findFirst (p: lib.getName p == name) (throw "checks: ${name} not in home.packages") hmPackages;
+            config: name:
+            lib.findFirst (
+              p: lib.getName p == name
+            ) (throw "checks: ${name} not in home.packages") config.home-manager.users.hoxi.home.packages;
         in
         {
-          axolotl = fromHome "axolotl";
+          axolotl = fromHome cfg.config "axolotl";
+          headset-battery-indicator = fromHome plasma "headset-battery-indicator";
           # Patched in modules/desktop/dux, so an update can break it
           dms-device-batteries =
             cfg.config.home-manager.users.hoxi.programs.dank-material-shell.plugins.deviceBatteries.src;
